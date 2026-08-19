@@ -1,0 +1,441 @@
+========================================
+FILE: Details.pdf (Pages: 1)
+--- PAGE 1 ---
+9:4 1
+M e n t z e r
+3 6 . 7  m c g / d l
+o p t i m a l
+Ver y L o w
+L o w
+Modera te Optial
+High
+Ver y High
+Moder at e 36 . 7  
+RANGES
+< 4. 46 mcg/ dL
+Ver y L o w
+< 8. 46 mcg/ dL
+ L o w
+4. 46 mcg/ dL
+MOdera te
+< 6. 46 mcg/ dL
+Optimal
+  88. 46 -9.2 mcg/ dL
+High
+<10. 46 -22.0  mg/ dL
+Ver y HIGH
+P ar ameters that ar e g ener all y  impacted b y  LDL  Cholester ol:
+D i e t  ( s a t u r a t e d  f a t ,  s u g a r  i n t a k e )
+L i m i t  s a t u r a t e d  f a t s  a n d  s u g a r s  t o  k e e p  a r t e r i e s  c l e a r  a n d  
+c h o l e s t e r o l  i n  c h e c k .
+P h y s i c a l  a c t i v i t y  l e v e l s
+R e g u l a r  e x e r c i s e  s t r e n g t h e n s  t h e  h e a r t  a n d  i m p r o v e s  c i r c u l a t i o n
+B o d y  w e i g h t  a n d  w a i s t  c i r c u m f e r e n c e
+M a i n t a i n i n g  a  h e a l t h y  w e i g h t  r e d u c e s  s t r a i n  o n  t h e  h e a r t  a n d  l o w e r s  r i s k  
+f a c t o r s .
+A B O U T  L D L  C H O L E S T E R O L  
+L D L  C h o l e s t e r o l ,  o f t e n  r e f e r r e d  t o  a s  " b a d  c h o l e s t e r o l , "  p l a y s  
+a  k e y  r o l e  i n  h e a r t  h e a l t h .  E l e v a t e d  L D L  l e v e l s  c a n  l e a d  t o  t h e  
+b u i l d u p  o f  p l a q u e  i n  a r t e r i e s ,  i n c r e a s i n g  t h e  r i s k  o f  h e a r t  
+d i s e a s e  a n d  s t r o k e .  K e y  f u n c t i o n s  a n d  i m p a c t s  o f  L D L  
+c h o l e s t e r o l  i n  t h e  b o d y  i n c l u d e
+
+========================================
+FILE: Personalized Nutrition & Fitness-1.pdf (Pages: 1)
+--- PAGE 1 ---
+9:4 1
+Better Car dia c 
+Condition than P a s t.
+Phenotype
+H e a r t  C o n d i t i o n s  O v e r v i e w
+Reco v ery pha se 
+with mild 
+discom f ort no t ed
+View in Details →
+No tice a minor 
+block a ge in the lo w er 
+4 th chamber .
+Hea rt Co ndit io n
+40
+20
+7 6% 60
+0 80
+Heart Heal th R ec ommendation :
+Maintaining a healthy heart is essential f or o v er all w ell-being and 
+longe vity .
+Eating a heart-friendly diet rich in fruits, v egetables, whole 
+gr ains, and lean pr oteins.
+R educing salt, sugar, and unhealthy f ats to help manage blood 
+pr essur e and cholester ol.
+Staying activ e with r egular car dio v ascular e x er cise, such as any 
+concerns early .
+Managing str ess thr ough r elax ation techniques and maintaining.
+S tr en g th s  :
+0 . 0 5 0 . 0 5 0 . 0 5
+H C V  A n t i b o d y H C V  A n t i b o d y H C V  A n t i b o d y
+0 . 0 5 0 . 0 5 0 . 0 5
+H C V  A n t i b o d y H C V  A n t i b o d y H C V  A n t i b o d y
+W ea k ne ss  :
+0 . 0 5
+H C V  A n t i b o d y
+0 . 0 5
+H C V  A n t i b o d y
+0 . 0 5
+H C V  A n t i b o d y
+0 . 0 5 0 . 0 5 0 . 0 5
+H C V  A n t i b o d y H C V  A n t i b o d y H C V  A n t i b o d y
+Chr o ni c Hea rt Dis ea s e Ris k Ass essment
+M e n t z e r
+1 2 . 3  -  1 5 . 5  s e c s 1 6 . 7
+H C V  A n t i B o d y
+<  0 . 3 8 9 5 6 . 6
+A p o l i p o p r o t i n e  A 1
+1 2 . 3  -  1 5 . 5  s e c s 1 4 . 9
+P r o t h o r o m b i n e  T i m e
+1 2 . 3  -  1 5 . 5  s e c s 6 . 2
+H C V  A n t i B o d y
+<  0 . 3 8 9 2 6 . 0
+I m m u n o g l o b u l i m  E 2
+<  1 5 2 . 9  K U I / L 6 9
+
+========================================
+FILE: Personalized Nutrition & Fitness-2.pdf (Pages: 1)
+--- PAGE 1 ---
+9:4 1
+Phenotype
+G e n o t y p e P h e n o t y p e
+H e a l t h  C o n d i t i o n s  O v e r v i e w
+Or g a n Met r i cs
+Chr onics Lungs 
+Pr oblem
+Reco v ery sligh t 
+pain in the le f t 
+side neck.
+View in Details →
+Heart
+Knee Pr oblems
+D o p a m i n e
+Lungs
+kidneys
+Brain
+Bones
+Stomach 
+S e r o t o n i n Intestine
+Medi t at io n St at s
+100
+90
+80
+7 0
+60
+50
+0
+Dopa mi n e Le v e ls Dur i n g Phy si c a l Ac t i v i t y
+Bl o od Met r i cs
+20 40 60 80 100 120
+Ho rmo n e
+Reco v er y Phace
+W arm Up Phase
+P eak Activity
+A B O U T  H y p e r p r o l a c t i n e m i a  
+T h i s  c o n d i t i o n  i s  c h a r a c t e r i z e d  b y  
+a b n o r m a l l y  h i g h  l e v e l s  o f  p r o l a c t i n  
+i n  t h e  b l o o d ,  w h i c h  c a n  r e s u l t  f r o m  
+v a r i o u s  f a c t o r s ,  i n c l u d i n g  d o p a m i n e  
+d y s f u n c t i o n ,  c e r t a i n  m e d i c a t i o n s ,  o r  
+t u m o r s  o f  t h e  p i t u i t a r y  g l a n d  
+( p r o l a c t i n o m a s ) .
+Hype rpr o l a c t i nemi a Sco re
+F r om all  pr ojects
+95%0% 100%
+Based on Hormone
+I m m u n e s y stem st r en g t h 
+40
+20
+30% 60
+0 80
+Immu ne  S y s te m R e c o mm en da tion :
+S tr en g t hs :
+Maintaining a str ong immune system is essential f or 
+o v er all health and pr otection against illness. 
+W e r ecommend:
+Eating a balanced diet rich in fruits, v egetables, and 
+pr oteins.
+Staying hy dr ated and getting enough sleep (7–8 
+hours).
+R egular e x er cise to boost immunity and r educe str ess.
+0 . 0 5 0 . 0 5 0 . 0 5
+H C V  A n t i b o d y H C V  A n t i b o d y H C V  A n t i b o d y
+0 . 0 5 0 . 0 5
+H C V  A n t i b o d y H C V  A n t i b o d y
+W e ak ne ss :
+0 . 0 5 0 . 0 5 0 . 0 5
+H C V  A n t i b o d y H C V  A n t i b o d y H C V  A n t i b o d y
+0 . 0 5 0 . 0 5
+H C V  A n t i b o d y H C V  A n t i b o d y
+0 . 0 50 . 0 5
+H C V  A n t i b o d yH C V  A n t i b o d y
+0 . 0 50 . 0 5
+H C V  A n t i b o d yH C V  A n t i b o d y
+
+========================================
+FILE: Personalized Nutrition & Fitness-3.pdf (Pages: 1)
+--- PAGE 1 ---
+9:4 1
+Phenotype
+G e n o t y p e P h e n o t y p e
+H e a l t h  C o n d i t i o n s  O v e r v i e w
+Reco v ery sligh t 
+pain in the le f t 
+side neck.
+View in Details →Chr onics Lungs 
+Pr oblem
+Knee Pr oblems
+D o p a m i n e S e r o t o n i n
+Medi t at io n St at s
+100
+90
+80
+7 0
+60
+50
+0
+Dopa mi n e Le v e ls Dur i n g Phy si c a l Ac t i v i t y
+W arm Up Phase
+P eak Activity
+Reco v er y Phace
+20 40 60 80 100 120
+A B O U T  H y p e r p r o l a c t i n e m i a  
+T h i s  c o n d i t i o n  i s  c h a r a c t e r i z e d  b y  
+a b n o r m a l l y  h i g h  l e v e l s  o f  p r o l a c t i n  
+i n  t h e  b l o o d ,  w h i c h  c a n  r e s u l t  f r o m  
+v a r i o u s  f a c t o r s ,  i n c l u d i n g  d o p a m i n e  
+d y s f u n c t i o n ,  c e r t a i n  m e d i c a t i o n s ,  o r  
+t u m o r s  o f  t h e  p i t u i t a r y  g l a n d  
+( p r o l a c t i n o m a s ) .
+Hype rpr o l a c t i nemi a Sco re
+F r om all  pr ojects
+95%0% 100%
+Based on Hormone
+I m m u n e s y stem st r en g t h 
+40
+20
+30% 60
+0 80
+Immu ne  S y s te m R e c o mm en da tion :
+S tr en g t hs :
+Maintaining a str ong immune system is essential f or 
+o v er all health and pr otection against illness. 
+W e r ecommend:
+Eating a balanced diet rich in fruits, v egetables, and 
+pr oteins.
+Staying hy dr ated and getting enough sleep (7–8 
+hours).
+R egular e x er cise to boost immunity and r educe str ess.
+0 . 0 5 0 . 0 5 0 . 0 5
+H C V  A n t i b o d y H C V  A n t i b o d y H C V  A n t i b o d y
+0 . 0 5 0 . 0 5
+H C V  A n t i b o d y H C V  A n t i b o d y
+W e ak ne ss :
+0 . 0 5 0 . 0 5 0 . 0 5
+H C V  A n t i b o d y H C V  A n t i b o d y H C V  A n t i b o d y
+0 . 0 5 0 . 0 5
+H C V  A n t i b o d y H C V  A n t i b o d y
+0 . 0 50 . 0 5
+H C V  A n t i b o d yH C V  A n t i b o d y
+0 . 0 50 . 0 5
+H C V  A n t i b o d yH C V  A n t i b o d y
+
+========================================
+FILE: Personalized Nutrition & Fitness-4.pdf (Pages: 1)
+--- PAGE 1 ---
+9:4 1
+Phenotype
+H e a r t  C o n d i t i o n s  O v e r v i e w
+Or g a n Met r i cs Reco v ery pha se 
+with mild 
+discom f ort no t ed
+Better Car dia c 
+Condition than P a s t.
+View in Details →
+Heart
+No tice a minor 
+block a ge in the lo w er 
+4 th chamber .
+Lungs
+kidneys
+Brain
+Hea rt Atta c k (My oca rdi a l  I n f a rc t io n )
+Bones
+20
+Stomach 
+Intestine
+30% 60
+Bl o od Met r i cs
+80
+Ho rmo n e
+0
+40
+F or  individuals who ha v e e xperienc ed 
+a heart attack  ( my ocar dial  inf ar ction ), 
+it is crucial  to f ollo w  these heal th 
+r ec ommendations:
+A dop t a Hear t -Healthy Die t – E a t mor e f r uit s, v ege t ables, whole 
+gr ains, and lean pr o t eins. R educ e salt , sugar , and unhealthy f a t s.
+R egular Ex er cise – Engage in a t least 30 minut es o f moder a t e 
+e x er cise ( w alk ing, cy cling, sw imming) most day s o f the w eek .
+Manage Str ess – Pr ac tic e medit a tion, deep br ea thing, or y oga t o 
+k eep str ess le v els in check .
+Quit Smok ing &  Limit Alc ohol – A v oid t obac c o and limit alc ohol in t ak e 
+t o pr o t ec t y our hear t .
+Monit or Blood Pr essur e &  Cholest er ol – R egular ly check y our vit als 
+and f ollo w medic al advic e if needed.
+T ak e Pr escr ibed Medic a tions – F ollo w y our doc t or ’ s 
+r ec ommenda tions f or hear t health managemen t .
+S eek Immedia t e Help f or S y mp t oms – If y ou e xper ienc e chest pain, 
+shor tness o f br ea th, or nausea, ge t medic al help immedia t ely .
+W eakness :
+0 . 0 5
+H C V  A n t i b o d y
+0 . 0 5
+H C V  A n t i b o d y
+0 . 0 5
+H C V  A n t i b o d y
+0 . 0 5 0 . 0 5 0 . 0 5
+H C V  A n t i b o d y H C V  A n t i b o d y H C V  A n t i b o d y
+Chr o ni c Hea rt Dis ea s e Ris k Ass essment
+M e n t z e r
+1 2 . 3  -  1 5 . 5  s e c s 1 6 . 7
+H C V  A n t i B o d y
+<  0 . 3 8 9 5 6 . 6
+A p o l i p o p r o t i n e  A 1
+1 2 . 3  -  1 5 . 5  s e c s 1 4 . 9
+P r o t h o r o m b i n e  T i m e
+1 2 . 3  -  1 5 . 5  s e c s 6 . 2
+H C V  A n t i B o d y
+<  0 . 3 8 9 2 6 . 0
+m m n o l o b l i m  
+<  1 5 2 . 9  6 9
+
+========================================
+FILE: Personalized Nutrition & Fitness-5.pdf (Pages: 1)
+--- PAGE 1 ---
+9:4 1
+Phenotype
+L u n g s  C o n d i t i o n s  O v e r v i e w
+Better Respir a tion 
+Condition than P a s t.
+Re c o v er y  pha se 
+w ith b etter 
+o xyg en Su pp ly
+Vi ew  in De t a i ls  →
+N o ti c e a m inor 
+bl o ck a g e in the l o w er .
+Lu ng s Co ndit io n
+40
+20
+66% 60
+0 80
+Lungs Heal th R ec ommendation :
+Maintaining healthy lungs is essential f or o v er all w ell-being and 
+vitality
+Eating a lung-friendly diet rich in fruits, v egetables, whole gr ains, 
+and antio xidants to support r espir atory health.
+A v oiding smoking, air pollution, and harmful chemicals to pr otect 
+lung function.
+Staying activ e with r egular aer obic e x er cise, such as w alking, 
+swimming, or cy cling, to str engthen lung capacity .
+Pr acticing deep br eathing e x er cises and maintaining good.
+S tr engths :
+0 . 0 5 0 . 0 5 0 . 0 5
+H C V  A n t i b o d y H C V  A n t i b o d y H C V  A n t i b o d y
+0 . 0 5 0 . 0 5 0 . 0 5
+H C V  A n t i b o d y H C V  A n t i b o d y H C V  A n t i b o d y
+W eakness :
+0 . 0 5
+H C V  A n t i b o d y
+0 . 0 5
+H C V  A n t i b o d y
+0 . 0 5
+H C V  A n t i b o d y
+0 . 0 5 0 . 0 5 0 . 0 5
+H C V  A n t i b o d y H C V  A n t i b o d y H C V  A n t i b o d y
+Chr o ni c lu ng s Dis ea s e Ris k Ass essment
+M e n t z e r
+1 2 . 3  -  1 5 . 5  s e c s 1 6 . 7
+H C V  A n t i B o d y
+<  0 . 3 8 9 5 6 . 6
+A p o l i p o p r o t i n e  A 1
+1 2 . 3  -  1 5 . 5  s e c s 1 4 . 9
+P r o t h o r o m b i n e  T i m e
+1 2 . 3  -  1 5 . 5  s e c s 6 . 2
+H C V  A n t i B o d y
+<  0 . 3 8 9 2 6 . 0
+I m m u n o g l o b u l i m  E 2
+<  1 5 2 . 9  K U I / L 6 9
+
+========================================
+FILE: Personalized Nutrition & Fitness.pdf (Pages: 1)
+--- PAGE 1 ---
+9:4 1
+Better Car dia c 
+Condition than P a s t.
+Phenotype
+H e a r t  C o n d i t i o n s  O v e r v i e w
+Reco v ery pha se 
+with mild 
+discom f ort no t ed
+View in Details →
+No tice a minor 
+block a ge in the lo w er 
+4 th chamber .
+Hea rt Atta c k (My oca rdi a l  I n f a rc t io n )
+40
+20
+30% 60
+0 80
+F or  individuals who ha v e e xperienc ed 
+a heart attack  ( my ocar dial  inf ar ction ), 
+it is crucial  to f ollo w  these heal th 
+r ec ommendations:
+A dop t a Hear t -Healthy Die t – E a t mor e f r uit s, v ege t ables, whole 
+gr ains, and lean pr o t eins. R educ e salt , sugar , and unhealthy f a t s.
+R egular Ex er cise – Engage in a t least 30 minut es o f moder a t e 
+e x er cise ( w alk ing, cy cling, sw imming) most day s o f the w eek .
+Manage Str ess – Pr ac tic e medit a tion, deep br ea thing, or y oga t o 
+k eep str ess le v els in check .
+Quit Smok ing &  Limit Alc ohol – A v oid t obac c o and limit alc ohol in t ak e 
+t o pr o t ec t y our hear t .
+Monit or Blood Pr essur e &  Cholest er ol – R egular ly check y our vit als 
+and f ollo w medic al advic e if needed.
+T ak e Pr escr ibed Medic a tions – F ollo w y our doc t or ’ s 
+r ec ommenda tions f or hear t health managemen t .
+S eek Immedia t e Help f or S y mp t oms – If y ou e xper ienc e chest pain, 
+shor tness o f br ea th, or nausea, ge t medic al help immedia t ely .
+W eakness :
+0 . 0 5
+H C V  A n t i b o d y
+0 . 0 5
+H C V  A n t i b o d y
+0 . 0 5
+H C V  A n t i b o d y
+0 . 0 5 0 . 0 5 0 . 0 5
+H C V  A n t i b o d y H C V  A n t i b o d y H C V  A n t i b o d y
+Chr o ni c Hea rt Dis ea s e Ris k Ass essment
+M e n t z e r
+1 2 . 3  -  1 5 . 5  s e c s 1 6 . 7
+H C V  A n t i B o d y
+<  0 . 3 8 9 5 6 . 6
+A p o l i p o p r o t i n e  A 1
+1 2 . 3  -  1 5 . 5  s e c s 1 4 . 9
+P r o t h o r o m b i n e  T i m e
+1 2 . 3  -  1 5 . 5  s e c s 6 . 2
+H C V  A n t i B o d y
+<  0 . 3 8 9 2 6 . 0
+m m n o l o b l i m  
+<  1 5 2 . 9  6 9
+
+========================================
+FILE: Section Tag.pdf (Pages: 1)
+--- PAGE 1 ---
+Medical And Fitness
+
