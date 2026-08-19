@@ -5,6 +5,8 @@ class AppAssets {
   static const String bodyModel = '${basePath}body_model.png';
   static const String bodyModelAlt = '${basePath}body_model_alt.png';
   static const String dnaHelix = '${basePath}dna_helix.png';
+  static const String dna = '${basePath}dna.png';
+  static const String sideIcon = '${basePath}sideicon.png';
 
   // 3D Organs
   static const String heart3D = '${basePath}heart_3d.png';
@@ -14,6 +16,11 @@ class AppAssets {
   static const String bones3D = '${basePath}bones_3d.png';
   static const String stomach3D = '${basePath}stomach_3d.png';
   static const String intestine3D = '${basePath}intestine_3d.png';
+
+  // Holographic Rotator Pedestal
+  static const String rotatorPedestal = '${basePath}rotator_dial_1.png';
+  static const String rotator = '${basePath}rotator.png';
+  static const String rotatorSvg = '${basePath}rotator1.svg';
 
   // Organ Icons
   static const String heartIcon = '${basePath}heart_icon.png';

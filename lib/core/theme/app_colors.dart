@@ -93,24 +93,82 @@ class AppColors {
   );
 
   static const RadialGradient ambientGreenGlow = RadialGradient(
-    center: Alignment.topCenter,
-    radius: 1.2,
+    center: Alignment(0.0, -0.35),
+    radius: 0.95,
     colors: [
-      Color(0xFF0D382B),
-      Color(0xFF071813),
+      Color(0xFF0F4D38),
+      Color(0xFF092A1F),
+      Color(0xFF071510),
       Color(0xFF070B0E),
     ],
-    stops: [0.0, 0.5, 1.0],
+    stops: [0.0, 0.35, 0.65, 1.0],
   );
 
   static const RadialGradient ambientRedGlow = RadialGradient(
     center: Alignment.topCenter,
-    radius: 1.4,
+    radius: 1.3,
     colors: [
-      Color(0xFF5A1215), // rich deep red center
-      Color(0xFF2A090B), // mid dark red
+      Color(0xFF751419), // vibrant crimson center
+      Color(0xFF420B0F), // rich mid red
+      Color(0xFF1E0608), // dark burgundy
       Color(0xFF070B0E), // background fade
     ],
+    stops: [0.0, 0.4, 0.75, 1.0],
+  );
+
+  static const RadialGradient ambientRedMidGlow = RadialGradient(
+    center: Alignment.center,
+    radius: 1.1,
+    colors: [
+      Color(0xFF6B1218), // mid-screen gauge flare
+      Color(0xFF38080C),
+      Color(0x00070B0E),
+    ],
     stops: [0.0, 0.5, 1.0],
+  );
+
+  static const RadialGradient ambientRedBottomGlow = RadialGradient(
+    center: Alignment.bottomCenter,
+    radius: 1.2,
+    colors: [
+      Color(0xFF550E13), // bottom card flare
+      Color(0xFF280608),
+      Color(0x00070B0E),
+    ],
+    stops: [0.0, 0.6, 1.0],
+  );
+
+  static const RadialGradient ambientGoldenGlow = RadialGradient(
+    center: Alignment(0.0, -0.5),
+    radius: 1.35,
+    colors: [
+      Color(0xFF6B5A08), // vibrant warm golden center
+      Color(0xFF453A04), // warm olive-gold
+      Color(0xFF231C02), // dark gold-brown fade
+      Color(0xFF070B0E), // background base
+    ],
+    stops: [0.0, 0.38, 0.72, 1.0],
+  );
+
+  static const RadialGradient ambientGoldenMidGlow = RadialGradient(
+    center: Alignment.center,
+    radius: 1.1,
+    colors: [
+      Color(0xFF524405), // mid-screen flare
+      Color(0xFF2E2603),
+      Color(0x00070B0E),
+    ],
+    stops: [0.0, 0.5, 1.0],
+  );
+
+  static const RadialGradient ambientGoldenBottomGlow = RadialGradient(
+    center: Alignment.bottomCenter,
+    radius: 1.2,
+    colors: [
+      Color(0xFF3D3204), // bottom card flare
+      Color(0xFF1E1902),
+      Color(0x00070B0E),
+    ],
+    stops: [0.0, 0.6, 1.0],
   );
 }

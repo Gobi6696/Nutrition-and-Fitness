@@ -9,6 +9,7 @@ import '../widgets/activity_curve_chart.dart';
 import '../widgets/biomarker_chip.dart';
 import '../widgets/callout_tag_widget.dart';
 import '../widgets/dna_score_card.dart';
+import '../widgets/glowing_horizon_arc.dart';
 import '../widgets/holographic_pedestal.dart';
 import '../widgets/organ_metrics_sidebar.dart';
 import '../widgets/radial_speedometer_gauge.dart';
@@ -27,15 +28,36 @@ class HealthOverviewScreen extends StatelessWidget {
       backgroundColor: AppColors.background,
       body: Stack(
         children: [
-          // Background Ambient Glow
-          Positioned(
-            top: -100,
+          // Top Center Vertical Light Beam (focused in center behind body down to dopamine switch)
+          const Positioned(
+            top: 0,
             left: 0,
             right: 0,
-            height: 500,
+            height: 800,
+            child: IgnorePointer(
+              child: CustomPaint(painter: CenterVerticalGreenBeamPainter()),
+            ),
+          ),
+
+          // Bottom Left Corner Neon Green Ambient Glow
+          Positioned(
+            bottom: -50,
+            left: -50,
+            width: 320,
+            height: 320,
             child: Container(
-              decoration: const BoxDecoration(
-                gradient: AppColors.ambientGreenGlow,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  center: Alignment.bottomLeft,
+                  radius: 0.85,
+                  colors: [
+                    const Color(0xFF00FF7F).withValues(alpha: 0.55),
+                    const Color(0xFF00E599).withValues(alpha: 0.25),
+                    Colors.transparent,
+                  ],
+                  stops: const [0.0, 0.45, 1.0],
+                ),
               ),
             ),
           ),
@@ -123,7 +145,16 @@ class HealthOverviewScreen extends StatelessWidget {
                       ),
                     ),
 
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 16),
+
+                    // Glowing Horizon Arc (Red Horizon Curve)
+                    const GlowingHorizonArc(
+                      leftColor: Color(0xFFFF3B30),
+                      centerColor: Color(0xFFFF4848),
+                      rightColor: Color(0xFFFF3B30),
+                    ),
+
+                    const SizedBox(height: 16),
 
                     // Immune System Recommendations Card
                     _buildImmuneRecommendationsCard(context, provider),
@@ -152,11 +183,7 @@ class HealthOverviewScreen extends StatelessWidget {
               ),
             );
           },
-          icon: const Icon(
-            Icons.arrow_back,
-            color: Colors.white,
-            size: 24,
-          ),
+          icon: const Icon(Icons.arrow_back, color: Colors.white, size: 24),
         ),
         Text(
           provider.isPhenotypeMode ? 'Phenotype' : 'Genotype',
@@ -172,35 +199,21 @@ class HealthOverviewScreen extends StatelessWidget {
             provider.toggleOrganDrawer();
           },
           behavior: HitTestBehavior.opaque,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
+          child: SizedBox(
             width: 38,
             height: 38,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: provider.isOrganDrawerOpen
-                  ? AppColors.neonCyan.withValues(alpha: 0.2)
-                  : const Color(0xFF141A1E),
-              border: Border.all(
-                color: provider.isOrganDrawerOpen
-                    ? AppColors.neonCyan
-                    : AppColors.neonCyan.withValues(alpha: 0.5),
-                width: provider.isOrganDrawerOpen ? 1.5 : 1.0,
+            child: Center(
+              child: Image.asset(
+                AppAssets.sideIcon,
+                width: 28,
+                height: 28,
+                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) => const Icon(
+                  Icons.accessibility_new_rounded,
+                  color: Colors.white,
+                  size: 24,
+                ),
               ),
-              boxShadow: provider.isOrganDrawerOpen
-                  ? [
-                      BoxShadow(
-                        color: AppColors.neonCyan.withValues(alpha: 0.4),
-                        blurRadius: 10,
-                        spreadRadius: 1,
-                      ),
-                    ]
-                  : [],
-            ),
-            child: Icon(
-              Icons.accessibility_new_rounded,
-              color: provider.isOrganDrawerOpen ? Colors.white : AppColors.neonCyan,
-              size: 20,
             ),
           ),
         ),
@@ -208,30 +221,33 @@ class HealthOverviewScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHolographicBodyStage(BuildContext context, HealthDataProvider provider) {
+  Widget _buildHolographicBodyStage(
+    BuildContext context,
+    HealthDataProvider provider,
+  ) {
     return SizedBox(
       height: 480,
       child: ClipRect(
         child: Stack(
           children: [
-            // Holographic glowing pedestal at the base
+            // Holographic glowing pedestal (rotator.png center frame)
             const Positioned(
               bottom: 0,
               left: 0,
               right: 0,
               child: Center(
                 child: HolographicPedestal(
-                  width: 300,
-                  height: 140,
+                  width: 250,
+                  height: 110,
                   primaryColor: AppColors.neonCyan,
                 ),
               ),
             ),
 
-            // 3D Human Anatomy Body Model
+            // 3D Human Anatomy Body Model — floats above pedestal
             Positioned(
               top: 20,
-              bottom: 30,
+              bottom: 70, // clear gap above pedestal
               left: 0,
               right: 0,
               child: Center(
@@ -260,26 +276,30 @@ class HealthOverviewScreen extends StatelessWidget {
                 children: [
                   CalloutTagWidget(
                     text: 'Chronics Lungs\nProblem',
-                    borderColor: AppColors.warningOrange,
+                    borderColor: AppColors.alertRed,
                     onTap: () {
                       provider.selectOrgan(OrganType.lungs);
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const OrganDetailScreen(initialOrgan: OrganType.lungs),
+                          builder: (_) => const OrganDetailScreen(
+                            initialOrgan: OrganType.lungs,
+                          ),
                         ),
                       );
                     },
                   ),
                   const SizedBox(width: 8),
                   PulsingHotspotDot(
-                    color: AppColors.warningOrange,
+                    color: AppColors.alertRed,
                     onTap: () {
                       provider.selectOrgan(OrganType.lungs);
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const OrganDetailScreen(initialOrgan: OrganType.lungs),
+                          builder: (_) => const OrganDetailScreen(
+                            initialOrgan: OrganType.lungs,
+                          ),
                         ),
                       );
                     },
@@ -290,8 +310,8 @@ class HealthOverviewScreen extends StatelessWidget {
 
             // Floating Callout: Recovery slight pain in the left side neck
             Positioned(
-              top: 30,
-              right: 12,
+              top: 35,
+              right: 0,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -326,33 +346,37 @@ class HealthOverviewScreen extends StatelessWidget {
 
             // Floating Callout: Knee Problems (Lower body hotspot)
             Positioned(
-              bottom: 90,
+              bottom: 190,
               left: 4,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   CalloutTagWidget(
                     text: 'Knee Problems',
-                    borderColor: AppColors.warningOrange,
+                    borderColor: AppColors.alertRed,
                     onTap: () {
                       provider.selectOrgan(OrganType.bones);
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const OrganDetailScreen(initialOrgan: OrganType.bones),
+                          builder: (_) => const OrganDetailScreen(
+                            initialOrgan: OrganType.bones,
+                          ),
                         ),
                       );
                     },
                   ),
                   const SizedBox(width: 8),
                   PulsingHotspotDot(
-                    color: AppColors.warningOrange,
+                    color: AppColors.alertRed,
                     onTap: () {
                       provider.selectOrgan(OrganType.bones);
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const OrganDetailScreen(initialOrgan: OrganType.bones),
+                          builder: (_) => const OrganDetailScreen(
+                            initialOrgan: OrganType.bones,
+                          ),
                         ),
                       );
                     },
@@ -390,7 +414,9 @@ class HealthOverviewScreen extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => const OrganDetailScreen(initialOrgan: OrganType.heart),
+                        builder: (_) => const OrganDetailScreen(
+                          initialOrgan: OrganType.heart,
+                        ),
                       ),
                     );
                   },
@@ -399,7 +425,9 @@ class HealthOverviewScreen extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => const OrganDetailScreen(initialOrgan: OrganType.brain),
+                        builder: (_) => const OrganDetailScreen(
+                          initialOrgan: OrganType.brain,
+                        ),
                       ),
                     );
                   },
@@ -412,18 +440,33 @@ class HealthOverviewScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildImmuneRecommendationsCard(BuildContext context, HealthDataProvider provider) {
+  Widget _buildImmuneRecommendationsCard(
+    BuildContext context,
+    HealthDataProvider provider,
+  ) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFF0F1519),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.neonCyan.withValues(alpha: 0.6), width: 1.4),
+        border: Border.all(
+          color: const Color(0xFF00D2FF).withValues(alpha: 0.8),
+          width: 1.4,
+        ),
+        gradient: const RadialGradient(
+          center: Alignment(0.45, -0.25),
+          radius: 1.15,
+          colors: [
+            Color(0xFF0E384D), // cyan-blue ambient beam
+            Color(0xFF092230),
+            Color(0xFF060B0E),
+          ],
+          stops: [0.0, 0.45, 1.0],
+        ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.neonCyan.withValues(alpha: 0.15),
-            blurRadius: 18,
+            color: const Color(0xFF00D2FF).withValues(alpha: 0.22),
+            blurRadius: 20,
             offset: const Offset(0, 4),
           ),
         ],
@@ -461,9 +504,15 @@ class HealthOverviewScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          _buildBulletItem('Eating a balanced diet rich in fruits, vegetables, and proteins.'),
-          _buildBulletItem('Staying hydrated and getting enough sleep (7–8 hours).'),
-          _buildBulletItem('Regular exercise to boost immunity and reduce stress.'),
+          _buildBulletItem(
+            'Eating a balanced diet rich in fruits, vegetables, and proteins.',
+          ),
+          _buildBulletItem(
+            'Staying hydrated and getting enough sleep (7–8 hours).',
+          ),
+          _buildBulletItem(
+            'Regular exercise to boost immunity and reduce stress.',
+          ),
 
           const SizedBox(height: 24),
 
@@ -496,7 +545,11 @@ class HealthOverviewScreen extends StatelessWidget {
                 label: 'HCV Antibody',
                 isStrength: true,
                 onTap: () {
-                  provider.selectBiomarkerByName('HCV Antibody', '0.05', '< 0.389');
+                  provider.selectBiomarkerByName(
+                    'HCV Antibody',
+                    '0.05',
+                    '< 0.389',
+                  );
                   Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -539,7 +592,11 @@ class HealthOverviewScreen extends StatelessWidget {
                 label: 'HCV Antibody',
                 isStrength: false,
                 onTap: () {
-                  provider.selectBiomarkerByName('HCV Antibody', '0.05', '< 0.389');
+                  provider.selectBiomarkerByName(
+                    'HCV Antibody',
+                    '0.05',
+                    '< 0.389',
+                  );
                   Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -585,4 +642,62 @@ class HealthOverviewScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+class CenterVerticalGreenBeamPainter extends CustomPainter {
+  const CenterVerticalGreenBeamPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final centerX = size.width / 2;
+
+    // Layer 1: Soft wide ambient green aura behind center
+    final wideAuraPaint = Paint()
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 55)
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [
+          const Color(0x000F4D38),
+          const Color(0xFF0F4D38).withValues(alpha: 0.55),
+          const Color(0xFF0C3D2C).withValues(alpha: 0.40),
+          const Color(0x000F4D38),
+        ],
+        stops: const [0.0, 0.22, 0.70, 1.0],
+      ).createShader(Rect.fromLTWH(centerX - 90, 10, 180, 800));
+
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(centerX - 80, 15, 160, 780),
+        const Radius.circular(80),
+      ),
+      wideAuraPaint,
+    );
+
+    // Layer 2: Radiant focused core beam
+    final coreBeamPaint = Paint()
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 35)
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [
+          const Color(0x0000E599),
+          const Color(0xFF00E599).withValues(alpha: 0.25),
+          const Color(0xFF0F4D38).withValues(alpha: 0.35),
+          const Color(0x000F4D38),
+        ],
+        stops: const [0.0, 0.25, 0.65, 1.0],
+      ).createShader(Rect.fromLTWH(centerX - 50, 40, 100, 720));
+
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(centerX - 45, 40, 90, 700),
+        const Radius.circular(45),
+      ),
+      coreBeamPaint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

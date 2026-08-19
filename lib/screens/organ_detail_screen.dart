@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import '../core/constants/app_assets.dart';
 import '../core/theme/app_colors.dart';
 import '../models/organ_data_model.dart';
 import '../providers/health_data_provider.dart';
 import '../widgets/biomarker_chip.dart';
 import '../widgets/callout_tag_widget.dart';
+import '../widgets/glowing_horizon_arc.dart';
 import '../widgets/holographic_pedestal.dart';
 import '../widgets/organ_metrics_sidebar.dart';
 import '../widgets/radial_speedometer_gauge.dart';
@@ -39,36 +41,71 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
       backgroundColor: AppColors.background,
       body: Stack(
         children: [
-          // Dynamic Ambient Background Glow (Red for Heart, Green for others)
+          // 1. Dynamic Top Ambient Background Glow (Red for Heart, Golden for Lungs, Green for others)
           Positioned(
             top: -120,
             left: -60,
             right: -60,
-            height: 620,
+            height: 680,
             child: Container(
               decoration: BoxDecoration(
                 gradient: organData.type == OrganType.heart
                     ? AppColors.ambientRedGlow
+                    : organData.type == OrganType.lungs
+                    ? AppColors.ambientGoldenGlow
                     : AppColors.ambientGreenGlow,
               ),
             ),
           ),
 
-          // Secondary deep glow layer for richness (matches Figma red shadow depth)
+          // 2. Mid Ambient Light Flare (Behind Gauge section)
           if (organData.type == OrganType.heart)
             Positioned(
-              top: 200,
+              top: 400,
               left: -80,
               right: -80,
-              height: 400,
+              height: 520,
               child: Container(
-                decoration: BoxDecoration(
-                  gradient: RadialGradient(
-                    center: Alignment.center,
-                    radius: 0.9,
-                    colors: [Color(0x552B0A0C), Color(0x001C090B)],
-                    stops: [0.0, 1.0],
-                  ),
+                decoration: const BoxDecoration(
+                  gradient: AppColors.ambientRedMidGlow,
+                ),
+              ),
+            )
+          else if (organData.type == OrganType.lungs)
+            Positioned(
+              top: 400,
+              left: -80,
+              right: -80,
+              height: 520,
+              child: Container(
+                decoration: const BoxDecoration(
+                  gradient: AppColors.ambientGoldenMidGlow,
+                ),
+              ),
+            ),
+
+          // 3. Lower Ambient Glow (Behind Recommendations & Risk Cards)
+          if (organData.type == OrganType.heart)
+            Positioned(
+              bottom: 0,
+              left: -80,
+              right: -80,
+              height: 600,
+              child: Container(
+                decoration: const BoxDecoration(
+                  gradient: AppColors.ambientRedBottomGlow,
+                ),
+              ),
+            )
+          else if (organData.type == OrganType.lungs)
+            Positioned(
+              bottom: 0,
+              left: -80,
+              right: -80,
+              height: 600,
+              child: Container(
+                decoration: const BoxDecoration(
+                  gradient: AppColors.ambientGoldenBottomGlow,
                 ),
               ),
             ),
@@ -136,7 +173,18 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
                       ),
                     ),
 
-                    const SizedBox(height: 32),
+                    const SizedBox(height: 16),
+
+                    // Futuristic Glowing Horizon Arc (matching Figma design)
+                    GlowingHorizonArc(
+                      leftColor: organData.conditionScore < 50
+                          ? const Color(0xFFFF4848)
+                          : const Color(0xFFFF8A00),
+                      centerColor: const Color(0xFFFFC700),
+                      rightColor: AppColors.neonGreen,
+                    ),
+
+                    const SizedBox(height: 16),
 
                     // Organ Health Recommendations Card (contains Strengths & Weaknesses)
                     _buildRecommendationsCard(context, provider, organData),
@@ -179,37 +227,21 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
             provider.toggleOrganDrawer();
           },
           behavior: HitTestBehavior.opaque,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
+          child: SizedBox(
             width: 38,
             height: 38,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: provider.isOrganDrawerOpen
-                  ? AppColors.neonCyan.withValues(alpha: 0.2)
-                  : const Color(0xFF141A1E),
-              border: Border.all(
-                color: provider.isOrganDrawerOpen
-                    ? AppColors.neonCyan
-                    : AppColors.neonCyan.withValues(alpha: 0.5),
-                width: provider.isOrganDrawerOpen ? 1.5 : 1.0,
+            child: Center(
+              child: Image.asset(
+                AppAssets.sideIcon,
+                width: 28,
+                height: 28,
+                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) => const Icon(
+                  Icons.accessibility_new_rounded,
+                  color: Colors.white,
+                  size: 24,
+                ),
               ),
-              boxShadow: provider.isOrganDrawerOpen
-                  ? [
-                      BoxShadow(
-                        color: AppColors.neonCyan.withValues(alpha: 0.4),
-                        blurRadius: 10,
-                        spreadRadius: 1,
-                      ),
-                    ]
-                  : [],
-            ),
-            child: Icon(
-              Icons.accessibility_new_rounded,
-              color: provider.isOrganDrawerOpen
-                  ? Colors.white
-                  : AppColors.neonCyan,
-              size: 20,
             ),
           ),
         ),
@@ -227,28 +259,30 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
       child: ClipRect(
         child: Stack(
           children: [
-            // Holographic glowing pedestal at the base
+            // Holographic glowing pedestal at the base (rotator.png center frame)
             Positioned(
               bottom: 0,
               left: 0,
               right: 0,
               child: Center(
                 child: HolographicPedestal(
-                  width: 280,
-                  height: 130,
+                  width: 250,
+                  height: 110,
                   primaryColor: organData.type == OrganType.heart
-                      ? const Color(0xFFFF5252)
+                      ? const Color(0xFFFF8A30)
+                      : organData.type == OrganType.lungs
+                      ? const Color(0xFFFFB703)
                       : AppColors.neonCyan,
                 ),
               ),
             ),
 
-            // 3D Organ Model in center
+            // 3D Organ Model — smaller, floats above pedestal with clear gap
             Positioned(
-              top: 20,
-              bottom: 40,
-              left: 0,
-              right: 0,
+              top: 25,
+              bottom: 155, // increased gap — heart floats higher above pedestal
+              left: 30, // side margins to make heart smaller
+              right: 30,
               child: Center(
                 child: Image.asset(
                   organData.image3D,
@@ -259,119 +293,73 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
               ),
             ),
 
-            // Dynamic Callout Badges
-            if (organData.callouts.isNotEmpty) ...[
-              // Top Left Callout
-              if (organData.callouts.isNotEmpty)
-                Positioned(
-                  top: 40,
-                  left: 4,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      CalloutTagWidget(
-                        text: organData.callouts[0].text,
-                        borderColor: organData.callouts[0].borderColor,
-                        hasViewDetails: organData.callouts[0].hasViewDetails,
-                        onViewDetails: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => const BiomarkerDetailScreen(),
-                            ),
-                          );
-                        },
-                      ),
-                      const SizedBox(width: 8),
-                      PulsingHotspotDot(
-                        color: organData.callouts[0].dotColor,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => const BiomarkerDetailScreen(),
-                            ),
-                          );
-                        },
-                      ),
-                    ],
-                  ),
+            // Dynamic Callout Badges with organ-specific custom positions
+            ...organData.callouts.map((callout) {
+              return Positioned(
+                top: callout.top,
+                bottom: callout.bottom,
+                left: callout.left,
+                right: callout.right,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: callout.isDotFirst
+                      ? [
+                          PulsingHotspotDot(
+                            color: callout.dotColor,
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const BiomarkerDetailScreen(),
+                                ),
+                              );
+                            },
+                          ),
+                          const SizedBox(width: 8),
+                          CalloutTagWidget(
+                            text: callout.text,
+                            borderColor: callout.borderColor,
+                            hasViewDetails: callout.hasViewDetails,
+                            onViewDetails: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const BiomarkerDetailScreen(),
+                                ),
+                              );
+                            },
+                          ),
+                        ]
+                      : [
+                          CalloutTagWidget(
+                            text: callout.text,
+                            borderColor: callout.borderColor,
+                            hasViewDetails: callout.hasViewDetails,
+                            onViewDetails: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const BiomarkerDetailScreen(),
+                                ),
+                              );
+                            },
+                          ),
+                          const SizedBox(width: 8),
+                          PulsingHotspotDot(
+                            color: callout.dotColor,
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const BiomarkerDetailScreen(),
+                                ),
+                              );
+                            },
+                          ),
+                        ],
                 ),
-
-              // Top Right Callout
-              if (organData.callouts.length > 1)
-                Positioned(
-                  top: 70,
-                  right: 12,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      PulsingHotspotDot(
-                        color: organData.callouts[1].dotColor,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => const BiomarkerDetailScreen(),
-                            ),
-                          );
-                        },
-                      ),
-                      const SizedBox(width: 8),
-                      CalloutTagWidget(
-                        text: organData.callouts[1].text,
-                        borderColor: organData.callouts[1].borderColor,
-                        hasViewDetails: organData.callouts[1].hasViewDetails,
-                        onViewDetails: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => const BiomarkerDetailScreen(),
-                            ),
-                          );
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-
-              // Bottom Left Callout — positioned on heart's lower chamber (not pedestal base)
-              if (organData.callouts.length > 2)
-                Positioned(
-                  top: 235,
-                  left: 1,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      CalloutTagWidget(
-                        text: organData.callouts[2].text,
-                        borderColor: organData.callouts[2].borderColor,
-                        hasViewDetails: organData.callouts[2].hasViewDetails,
-                        onViewDetails: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => const BiomarkerDetailScreen(),
-                            ),
-                          );
-                        },
-                      ),
-                      const SizedBox(width: 8),
-                      PulsingHotspotDot(
-                        color: organData.callouts[2].dotColor,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => const BiomarkerDetailScreen(),
-                            ),
-                          );
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-            ],
+              );
+            }),
 
             // Floating Organ Metrics Sidebar on the right
             AnimatedPositioned(
@@ -411,23 +399,56 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
     HealthDataProvider provider,
     OrganDetailData organData,
   ) {
+    final isRedTheme =
+        organData.type == OrganType.heart || organData.conditionScore < 50;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFF0F151B).withValues(alpha: 0.9),
+        color: isRedTheme
+            ? null
+            : const Color(0xFF0F151B).withValues(alpha: 0.9),
+        gradient: isRedTheme
+            ? const RadialGradient(
+                center: Alignment(-0.5, -0.6),
+                radius: 1.4,
+                colors: [
+                  Color(0xFF5A1218), // Vibrant crimson red highlight
+                  Color(0xFF33090D), // Mid burgundy red
+                  Color(0xFF140305), // Deep dark base
+                ],
+                stops: [0.0, 0.45, 1.0],
+              )
+            : null,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: AppColors.neonCyan.withValues(alpha: 0.5),
+          color: isRedTheme
+              ? const Color(0xFFFF4848).withValues(alpha: 0.45)
+              : AppColors.neonCyan.withValues(alpha: 0.5),
           width: 1.2,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.neonCyan.withValues(alpha: 0.08),
-            blurRadius: 18,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        boxShadow: isRedTheme
+            ? [
+                BoxShadow(
+                  color: const Color(0xFFFF2A2A).withValues(alpha: 0.28),
+                  blurRadius: 28,
+                  spreadRadius: 2,
+                  offset: const Offset(0, 4),
+                ),
+                BoxShadow(
+                  color: const Color(0xFF8B0000).withValues(alpha: 0.40),
+                  blurRadius: 18,
+                  spreadRadius: -2,
+                ),
+              ]
+            : [
+                BoxShadow(
+                  color: AppColors.neonCyan.withValues(alpha: 0.08),
+                  blurRadius: 18,
+                  offset: const Offset(0, 4),
+                ),
+              ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

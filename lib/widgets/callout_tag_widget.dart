@@ -30,13 +30,6 @@ class CalloutTagWidget extends StatelessWidget {
           color: Colors.transparent,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: borderColor, width: 1.4),
-          boxShadow: [
-            BoxShadow(
-              color: borderColor.withValues(alpha: 0.3),
-              blurRadius: 12,
-              offset: const Offset(0, 3),
-            ),
-          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -141,13 +134,6 @@ class _PulsingHotspotDotState extends State<PulsingHotspotDot>
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: widget.color,
-                  border: Border.all(color: Colors.white, width: 1.5),
-                  boxShadow: [
-                    BoxShadow(
-                      color: widget.color.withValues(alpha: 0.8),
-                      blurRadius: 8,
-                    ),
-                  ],
                 ),
               ),
             ],

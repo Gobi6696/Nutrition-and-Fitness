@@ -15,151 +15,293 @@ class ActivityCurveChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFF0F1418),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.neonGreen.withValues(alpha: 0.7), width: 1.2),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.neonGreen.withValues(alpha: 0.1),
-            blurRadius: 16,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Metric Selector Buttons (Dopamine / Serotonin)
-          Row(
-            children: [
-              _buildPillButton(
-                title: 'Dopamine',
-                isSelected: model.type == ActivityMetricType.dopamine,
-                onTap: () => onMetricChanged?.call(ActivityMetricType.dopamine),
-              ),
-              const SizedBox(width: 12),
-              _buildPillButton(
-                title: 'Serotonin',
-                isSelected: model.type == ActivityMetricType.serotonin,
-                onTap: () => onMetricChanged?.call(ActivityMetricType.serotonin),
+    return Column(
+      children: [
+        // 1. Standalone Segmented Pill Switch (Dopamine / Serotonin)
+        Center(child: _buildSegmentedPillSwitch()),
+
+        const SizedBox(height: 18),
+
+        // 2. Main Chart Card Container
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+          decoration: BoxDecoration(
+            color: const Color(0xFF090E13),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: const Color(0xFF1B4D3E), width: 1.2),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.5),
+                blurRadius: 14,
+                offset: const Offset(0, 4),
               ),
             ],
           ),
-          const SizedBox(height: 16),
-          // Chart Title
-          Text(
-            model.title,
-            style: GoogleFonts.orbitron(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
-              letterSpacing: 0.5,
-            ),
-          ),
-          const SizedBox(height: 12),
-          // Chart Canvas with Y-Axis Title & Grid
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Vertical Y-Axis Label
-              RotatedBox(
-                quarterTurns: 3,
+              // Chart Title
+              Center(
                 child: Text(
-                  model.yAxisTitle,
+                  model.title,
+                  textAlign: TextAlign.center,
                   style: GoogleFonts.orbitron(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
-                    letterSpacing: 1.2,
+                    color: Colors.white,
+                    letterSpacing: 0.5,
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
-              // Main Chart Area
-              Expanded(
-                child: SizedBox(
-                  height: 200,
-                  child: CustomPaint(
-                    size: const Size(double.infinity, 200),
-                    painter: ActivitySplineChartPainter(model: model),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          // Phase Indicators
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: model.phases.map((phase) {
-              return Row(
-                mainAxisSize: MainAxisSize.min,
+              const SizedBox(height: 14),
+              // Chart Canvas with Y-Axis Title & Grid
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Container(
-                    width: 6,
-                    height: 6,
-                    decoration: const BoxDecoration(
-                      color: AppColors.neonCyan,
-                      shape: BoxShape.circle,
+                  // Vertical Y-Axis Label
+                  RotatedBox(
+                    quarterTurns: 3,
+                    child: Text(
+                      model.yAxisTitle,
+                      style: GoogleFonts.orbitron(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                        letterSpacing: 1.0,
+                      ),
                     ),
                   ),
-                  const SizedBox(width: 6),
-                  Text(
-                    phase,
-                    style: GoogleFonts.inter(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.textSecondary,
+                  const SizedBox(width: 4),
+                  // Main Chart Area with Transparent Overlay Legend Badge
+                  Expanded(
+                    child: SizedBox(
+                      height: 195,
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          Positioned.fill(
+                            child: CustomPaint(
+                              size: const Size(double.infinity, 195),
+                              painter: ActivitySplineChartPainter(model: model),
+                            ),
+                          ),
+                          // Top Right Transparent Legend Badge with Orb
+                          Positioned(
+                            top: 2,
+                            right: 4,
+                            child: _buildLegendBadge(),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
-              );
-            }).toList(),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSegmentedPillSwitch() {
+    final isDopamine = model.type == ActivityMetricType.dopamine;
+
+    return Container(
+      width: 280,
+      height: 48,
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: const Color(0xFF090E13),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: const Color(0xFF1B4D3E), width: 1.2),
+      ),
+      child: Row(
+        children: [
+          // Dopamine Segment
+          Expanded(
+            child: GestureDetector(
+              onTap: () => onMetricChanged?.call(ActivityMetricType.dopamine),
+              behavior: HitTestBehavior.opaque,
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 250),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  gradient: isDopamine
+                      ? const LinearGradient(
+                          colors: [Color(0xFF00C853), Color(0xFF00E676)],
+                        )
+                      : null,
+                  boxShadow: isDopamine
+                      ? [
+                          BoxShadow(
+                            color: const Color(
+                              0xFF00E676,
+                            ).withValues(alpha: 0.35),
+                            blurRadius: 10,
+                            offset: const Offset(0, 2),
+                          ),
+                        ]
+                      : null,
+                ),
+                child: Text(
+                  'Dopamine',
+                  style: GoogleFonts.orbitron(
+                    fontSize: 12,
+                    fontWeight: isDopamine ? FontWeight.w700 : FontWeight.w600,
+                    color: isDopamine ? Colors.white : const Color(0xFF8B9BA8),
+                    letterSpacing: 0.5,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          // Serotonin Segment
+          Expanded(
+            child: GestureDetector(
+              onTap: () => onMetricChanged?.call(ActivityMetricType.serotonin),
+              behavior: HitTestBehavior.opaque,
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 250),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  gradient: !isDopamine
+                      ? const LinearGradient(
+                          colors: [Color(0xFF00C853), Color(0xFF00E676)],
+                        )
+                      : null,
+                  boxShadow: !isDopamine
+                      ? [
+                          BoxShadow(
+                            color: const Color(
+                              0xFF00E676,
+                            ).withValues(alpha: 0.35),
+                            blurRadius: 10,
+                            offset: const Offset(0, 2),
+                          ),
+                        ]
+                      : null,
+                ),
+                child: Text(
+                  'Serotonin',
+                  style: GoogleFonts.orbitron(
+                    fontSize: 12,
+                    fontWeight: !isDopamine ? FontWeight.w700 : FontWeight.w600,
+                    color: !isDopamine ? Colors.white : const Color(0xFF8B9BA8),
+                    letterSpacing: 0.5,
+                  ),
+                ),
+              ),
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildPillButton({
-    required String title,
-    required bool isSelected,
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 250),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF16251E) : const Color(0xFF13181C),
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: isSelected ? AppColors.neonGreen : AppColors.borderSubtle,
-            width: 1.4,
-          ),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: AppColors.neonGreen.withValues(alpha: 0.25),
-                    blurRadius: 10,
-                  )
-                ]
-              : null,
-        ),
-        child: Text(
-          title,
-          style: GoogleFonts.orbitron(
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            color: isSelected ? AppColors.neonGreen : AppColors.textSecondary,
-            letterSpacing: 0.5,
+  Widget _buildLegendBadge() {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // 3D Iridescent Orb Icon
+        Container(
+          width: 22,
+          height: 22,
+          margin: const EdgeInsets.only(top: 2, right: 6),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: const RadialGradient(
+              center: Alignment(-0.35, -0.35),
+              radius: 0.9,
+              colors: [
+                Color(0xFFE8EAFF),
+                Color(0xFF809BFF),
+                Color(0xFF5B36FE),
+                Color(0xFF14123E),
+              ],
+              stops: [0.0, 0.35, 0.7, 1.0],
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0xFF7052FF).withValues(alpha: 0.5),
+                blurRadius: 8,
+                spreadRadius: 1,
+              ),
+            ],
           ),
         ),
-      ),
+
+        // Transparent Legend Box
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+          decoration: BoxDecoration(
+            color: const Color(0xFF070E14).withValues(alpha: 0.45),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: const Color(0xFF1E2F3C).withValues(alpha: 0.35),
+              width: 0.8,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _buildLegendItem('Warm Up Phase', const [
+                Color(0xFF69F0AE),
+                Color(0xFF00E676),
+              ]),
+              const SizedBox(height: 3.5),
+              _buildLegendItem('Peak Activity', const [
+                Color(0xFFFF5252),
+                Color(0xFFFF1744),
+              ]),
+              const SizedBox(height: 3.5),
+              _buildLegendItem('Recovery Phase', const [
+                Color(0xFFFFD740),
+                Color(0xFFFF9100),
+              ]),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildLegendItem(String label, List<Color> dotGradient) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 7,
+          height: 7,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: RadialGradient(
+              center: const Alignment(-0.2, -0.2),
+              colors: dotGradient,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: dotGradient.first.withValues(alpha: 0.6),
+                blurRadius: 4,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 6),
+        Text(
+          label,
+          style: GoogleFonts.inter(
+            fontSize: 9,
+            fontWeight: FontWeight.w600,
+            color: Colors.white,
+            letterSpacing: 0.2,
+          ),
+        ),
+      ],
     );
   }
 }
@@ -171,52 +313,50 @@ class ActivitySplineChartPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const leftMargin = 32.0;
-    const bottomMargin = 24.0;
+    const leftMargin = 26.0;
+    const bottomMargin = 22.0;
     final chartWidth = size.width - leftMargin;
     final chartHeight = size.height - bottomMargin;
 
     // 1. Draw Y-Axis Labels & Horizontal Grid Lines
-    final yValues = [100, 90, 80, 70, 60, 50, 0];
+    final yValues = [100, 90, 80, 70, 60, 50];
     final textPainter = TextPainter(textDirection: TextDirection.ltr);
 
     final gridLinePaint = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.8
-      ..color = const Color(0xFF223038).withValues(alpha: 0.6);
+      ..strokeWidth = 0.6
+      ..color = const Color(0xFF1E2C35).withValues(alpha: 0.45);
 
     for (int i = 0; i < yValues.length; i++) {
       final yVal = yValues[i];
-      // Normalize Y: 50 -> 100 maps to chartHeight -> 0 (0 is bottom anchor)
-      double normY;
-      if (yVal == 0) {
-        normY = chartHeight;
-      } else {
-        final fraction = (yVal - 50) / 50.0;
-        normY = chartHeight - (fraction * (chartHeight * 0.9));
-      }
+      final fraction = (yVal - 50) / 50.0;
+      final normY = chartHeight - (fraction * (chartHeight * 0.9));
 
-      // Draw label
+      // Draw Y label
       textPainter.text = TextSpan(
         text: '$yVal',
         style: GoogleFonts.inter(
-          fontSize: 10,
+          fontSize: 9,
           fontWeight: FontWeight.w500,
-          color: AppColors.textMuted,
+          color: const Color(0xFF6B7C8D),
         ),
       );
       textPainter.layout();
-      textPainter.paint(canvas, Offset(leftMargin - textPainter.width - 6, normY - textPainter.height / 2));
+      textPainter.paint(
+        canvas,
+        Offset(
+          leftMargin - textPainter.width - 5,
+          normY - textPainter.height / 2,
+        ),
+      );
 
       // Draw dashed horizontal line
-      if (yVal > 0) {
-        _drawDashedLine(
-          canvas,
-          Offset(leftMargin, normY),
-          Offset(size.width, normY),
-          gridLinePaint,
-        );
-      }
+      _drawDashedLine(
+        canvas,
+        Offset(leftMargin, normY),
+        Offset(size.width, normY),
+        gridLinePaint,
+      );
     }
 
     // 2. Draw X-Axis Labels & Vertical Grid Lines
@@ -237,23 +377,31 @@ class ActivitySplineChartPainter extends CustomPainter {
       textPainter.text = TextSpan(
         text: '$xVal',
         style: GoogleFonts.inter(
-          fontSize: 10,
+          fontSize: 9,
           fontWeight: FontWeight.w500,
-          color: AppColors.textMuted,
+          color: const Color(0xFF6B7C8D),
         ),
       );
       textPainter.layout();
-      textPainter.paint(canvas, Offset(px - textPainter.width / 2, chartHeight + 6));
+      textPainter.paint(
+        canvas,
+        Offset(px - textPainter.width / 2, chartHeight + 5),
+      );
     }
 
-    // 3. Draw Baseline Dashed Line at y = baselineY (e.g. 76)
+    // 3. Draw Baseline Dashed Line at y = baselineY (76)
     final baselineFraction = (model.baselineY - 50) / 50.0;
     final baselineYPos = chartHeight - (baselineFraction * (chartHeight * 0.9));
     final baselinePaint = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.2
-      ..color = Colors.white.withValues(alpha: 0.7);
-    _drawDashedLine(canvas, Offset(leftMargin, baselineYPos), Offset(size.width, baselineYPos), baselinePaint);
+      ..strokeWidth = 1.0
+      ..color = Colors.white.withValues(alpha: 0.65);
+    _drawDashedLine(
+      canvas,
+      Offset(leftMargin, baselineYPos),
+      Offset(size.width, baselineYPos),
+      baselinePaint,
+    );
 
     // 4. Calculate Screen Points from Data Points
     final screenPoints = <Offset>[];
@@ -287,7 +435,7 @@ class ActivitySplineChartPainter extends CustomPainter {
       path.cubicTo(cp1x, cp1y, cp2x, cp2y, p2.dx, p2.dy);
     }
 
-    // 6. Draw Gradient Area Fill Beneath Curve
+    // 6. Draw Subtle Gradient Area Fill Beneath Curve
     final fillPath = Path.from(path)
       ..lineTo(screenPoints.last.dx, chartHeight)
       ..lineTo(screenPoints.first.dx, chartHeight)
@@ -298,65 +446,66 @@ class ActivitySplineChartPainter extends CustomPainter {
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         colors: [
-          AppColors.neonGreen.withValues(alpha: 0.28),
-          AppColors.warningOrange.withValues(alpha: 0.15),
-          AppColors.alertRed.withValues(alpha: 0.05),
+          const Color(0xFF00E599).withValues(alpha: 0.18),
+          const Color(0xFFFF9100).withValues(alpha: 0.08),
+          const Color(0xFFFF4848).withValues(alpha: 0.02),
           Colors.transparent,
         ],
       ).createShader(Rect.fromLTWH(leftMargin, 0, chartWidth, chartHeight));
     canvas.drawPath(fillPath, fillPaint);
 
-    // 7. Draw Curve Glowing Stroke with Gradient Colors
-    final strokeGradient = LinearGradient(
+    // 7. Draw Thin Elegant Glowing Stroke
+    final strokeGradient = const LinearGradient(
       begin: Alignment.centerLeft,
       end: Alignment.centerRight,
       colors: [
-        AppColors.neonGreen,
-        const Color(0xFF90E0EF),
-        AppColors.warningYellow,
-        AppColors.warningOrange,
-        AppColors.alertRed,
-        AppColors.alertRed,
-        AppColors.neonGreen,
+        Color(0xFF39FF14), // Bright neon green (Warm Up)
+        Color(0xFF00E599),
+        Color(0xFFD4E157), // Golden lime
+        Color(0xFFFFD600), // Yellow
+        Color(0xFFFF9100), // Orange
+        Color(0xFFFF4848), // Peak red
+        Color(0xFFFF2222), // Deep red
       ],
-      stops: const [0.0, 0.2, 0.45, 0.65, 0.8, 0.9, 1.0],
+      stops: [0.0, 0.22, 0.45, 0.65, 0.80, 0.92, 1.0],
     ).createShader(Rect.fromLTWH(leftMargin, 0, chartWidth, chartHeight));
 
-    // Glow under stroke
+    // Under-glow
     final glowPaint = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 6.0
+      ..strokeWidth = 4.5
       ..strokeCap = StrokeCap.round
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4.0)
       ..shader = strokeGradient;
     canvas.drawPath(path, glowPaint);
 
+    // Thin sharp main line
     final strokePaint = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.8
+      ..strokeWidth = 2.0
       ..strokeCap = StrokeCap.round
       ..shader = strokeGradient;
     canvas.drawPath(path, strokePaint);
 
-    // 8. Draw Interactive Glowing Cyan Data Point Dots
-    final dotFill = Paint()..color = AppColors.neonCyan;
+    // 8. Draw Cyan Data Point Dots
+    final dotFill = Paint()..color = const Color(0xFF00D2FF);
     final dotGlow = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 4.0
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4)
-      ..color = AppColors.neonCyan.withValues(alpha: 0.8);
+      ..strokeWidth = 3.5
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3.5)
+      ..color = const Color(0xFF00D2FF).withValues(alpha: 0.85);
     final dotRing = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5
+      ..strokeWidth = 1.0
       ..color = Colors.white;
 
     for (int i = 0; i < screenPoints.length; i++) {
       final p = model.points[i];
       if (p.pointColor != null) {
         final pt = screenPoints[i];
-        canvas.drawCircle(pt, 5.0, dotGlow);
-        canvas.drawCircle(pt, 4.0, dotFill);
-        canvas.drawCircle(pt, 4.0, dotRing);
+        canvas.drawCircle(pt, 4.5, dotGlow);
+        canvas.drawCircle(pt, 2.8, dotFill);
+        canvas.drawCircle(pt, 2.8, dotRing);
       }
     }
   }

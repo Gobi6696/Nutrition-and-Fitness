@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../core/constants/app_assets.dart';
 import '../core/theme/app_colors.dart';
 
 class HolographicPedestal extends StatefulWidget {
@@ -10,8 +11,8 @@ class HolographicPedestal extends StatefulWidget {
 
   const HolographicPedestal({
     super.key,
-    this.width = 340,
-    this.height = 160,
+    this.width = 250,
+    this.height = 110,
     this.primaryColor = AppColors.neonCyan,
     this.secondaryColor = AppColors.electricBlue,
   });
@@ -29,8 +30,8 @@ class _HolographicPedestalState extends State<HolographicPedestal>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 12),
-    )..repeat();
+      duration: const Duration(seconds: 3),
+    )..repeat(reverse: true);
   }
 
   @override
@@ -44,12 +45,89 @@ class _HolographicPedestalState extends State<HolographicPedestal>
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
-        return CustomPaint(
-          size: Size(widget.width, widget.height),
-          painter: HolographicPedestalPainter(
-            rotation: _controller.value * 2 * math.pi,
-            primaryColor: widget.primaryColor,
-            secondaryColor: widget.secondaryColor,
+        final pulse = 0.80 + (_controller.value * 0.20);
+        return SizedBox(
+          width: widget.width,
+          height: widget.height,
+          child: Stack(
+            alignment: Alignment.center,
+            clipBehavior: Clip.none,
+            children: [
+              // 1. Upward holographic light projection cone
+              Positioned(
+                top: 0,
+                left: widget.width * 0.18,
+                right: widget.width * 0.18,
+                bottom: widget.height * 0.48,
+                child: Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.bottomCenter,
+                      end: Alignment.topCenter,
+                      colors: [
+                        widget.primaryColor.withValues(alpha: 0.22 * pulse),
+                        widget.primaryColor.withValues(alpha: 0.07 * pulse),
+                        Colors.transparent,
+                      ],
+                      stops: const [0.0, 0.55, 1.0],
+                    ),
+                  ),
+                ),
+              ),
+
+              // 2. Outer ambient blue/cyan glow aura underneath the disc
+              Positioned(
+                bottom: 0,
+                child: Container(
+                  width: widget.width,
+                  height: widget.height * 0.60,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: widget.primaryColor.withValues(
+                          alpha: 0.50 * pulse,
+                        ),
+                        blurRadius: 44,
+                        spreadRadius: 10,
+                      ),
+                      BoxShadow(
+                        color: const Color(
+                          0xFF004DFF,
+                        ).withValues(alpha: 0.30 * pulse),
+                        blurRadius: 60,
+                        spreadRadius: 16,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              // 3. Holographic Rotator Disc (rotator.png full asset)
+              Positioned.fill(
+                child: Image.asset(AppAssets.rotator, fit: BoxFit.contain),
+              ),
+
+              // 4. Glowing energy dome flare at the disc center (breathing)
+              Positioned(
+                bottom: widget.height * 0.38,
+                child: Container(
+                  width: widget.width * 0.30,
+                  height: widget.height * 0.26,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: RadialGradient(
+                      colors: [
+                        Colors.white.withValues(alpha: 0.70 * pulse),
+                        widget.primaryColor.withValues(alpha: 0.40 * pulse),
+                        Colors.transparent,
+                      ],
+                      stops: const [0.0, 0.40, 1.0],
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         );
       },
@@ -135,7 +213,11 @@ class HolographicPedestalPainter extends CustomPainter {
 
     // Outer glow ring
     canvas.drawOval(
-      Rect.fromCenter(center: center, width: maxRadiusX * 1.85, height: maxRadiusY * 1.85),
+      Rect.fromCenter(
+        center: center,
+        width: maxRadiusX * 1.85,
+        height: maxRadiusY * 1.85,
+      ),
       ringPaint,
     );
 
@@ -214,7 +296,11 @@ class HolographicPedestalPainter extends CustomPainter {
       ..strokeWidth = 1.8
       ..color = const Color(0xFF90E0EF).withValues(alpha: 0.9);
     canvas.drawOval(
-      Rect.fromCenter(center: Offset(center.dx, center.dy - 2), width: maxRadiusX * 0.85, height: maxRadiusY * 0.85),
+      Rect.fromCenter(
+        center: Offset(center.dx, center.dy - 2),
+        width: maxRadiusX * 0.85,
+        height: maxRadiusY * 0.85,
+      ),
       topRimPaint,
     );
   }

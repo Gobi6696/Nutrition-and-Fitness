@@ -24,9 +24,7 @@ class HealthDataHubApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => HealthDataProvider()),
-      ],
+      providers: [ChangeNotifierProvider(create: (_) => HealthDataProvider())],
       child: MaterialApp(
         title: 'Health Data Hub',
         debugShowCheckedModeBanner: false,
