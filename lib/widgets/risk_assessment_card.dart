@@ -7,11 +7,7 @@ class RiskAssessmentCard extends StatelessWidget {
   final RiskMetricItem item;
   final VoidCallback? onTap;
 
-  const RiskAssessmentCard({
-    super.key,
-    required this.item,
-    this.onTap,
-  });
+  const RiskAssessmentCard({super.key, required this.item, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +19,10 @@ class RiskAssessmentCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: const Color(0xFF13191D),
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: item.statusColor.withValues(alpha: 0.75), width: 1.3),
+          border: Border.all(
+            color: item.statusColor.withValues(alpha: 0.75),
+            width: 1.3,
+          ),
           boxShadow: [
             BoxShadow(
               color: item.statusColor.withValues(alpha: 0.15),
@@ -41,7 +40,9 @@ class RiskAssessmentCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: const Color(0xFF1B242B),
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: item.statusColor.withValues(alpha: 0.3)),
+                border: Border.all(
+                  color: item.statusColor.withValues(alpha: 0.3),
+                ),
               ),
               child: Icon(
                 Icons.verified_outlined,

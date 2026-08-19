@@ -27,7 +27,7 @@ class CalloutTagWidget extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: const Color(0xFF10171B).withValues(alpha: 0.92),
+          color: Colors.transparent,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: borderColor, width: 1.4),
           boxShadow: [

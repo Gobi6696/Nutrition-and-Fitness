@@ -15,10 +15,7 @@ import 'biomarker_detail_screen.dart';
 class OrganDetailScreen extends StatefulWidget {
   final OrganType initialOrgan;
 
-  const OrganDetailScreen({
-    super.key,
-    this.initialOrgan = OrganType.heart,
-  });
+  const OrganDetailScreen({super.key, this.initialOrgan = OrganType.heart});
 
   @override
   State<OrganDetailScreen> createState() => _OrganDetailScreenState();
@@ -69,10 +66,7 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
                   gradient: RadialGradient(
                     center: Alignment.center,
                     radius: 0.9,
-                    colors: [
-                      Color(0x552B0A0C),
-                      Color(0x001C090B),
-                    ],
+                    colors: [Color(0x552B0A0C), Color(0x001C090B)],
                     stops: [0.0, 1.0],
                   ),
                 ),
@@ -137,8 +131,8 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
                         activeColor: organData.conditionScore < 50
                             ? AppColors.alertRed
                             : organData.conditionScore <= 75
-                                ? AppColors.warningYellow
-                                : AppColors.neonGreen,
+                            ? AppColors.warningYellow
+                            : AppColors.neonGreen,
                       ),
                     ),
 
@@ -169,11 +163,7 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
       children: [
         IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: const Icon(
-            Icons.arrow_back,
-            color: Colors.white,
-            size: 24,
-          ),
+          icon: const Icon(Icons.arrow_back, color: Colors.white, size: 24),
         ),
         Text(
           provider.isPhenotypeMode ? 'Phenotype' : 'Genotype',
@@ -216,7 +206,9 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
             ),
             child: Icon(
               Icons.accessibility_new_rounded,
-              color: provider.isOrganDrawerOpen ? Colors.white : AppColors.neonCyan,
+              color: provider.isOrganDrawerOpen
+                  ? Colors.white
+                  : AppColors.neonCyan,
               size: 20,
             ),
           ),
@@ -261,10 +253,8 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
                 child: Image.asset(
                   organData.image3D,
                   fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) => Image.asset(
-                    organData.iconPath,
-                    fit: BoxFit.contain,
-                  ),
+                  errorBuilder: (context, error, stackTrace) =>
+                      Image.asset(organData.iconPath, fit: BoxFit.contain),
                 ),
               ),
             ),
@@ -345,11 +335,11 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
                   ),
                 ),
 
-              // Bottom Left Callout
+              // Bottom Left Callout — positioned on heart's lower chamber (not pedestal base)
               if (organData.callouts.length > 2)
                 Positioned(
-                  bottom: 50,
-                  left: 4,
+                  top: 235,
+                  left: 1,
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -470,8 +460,12 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
             if (organData.isNumberedList) {
               // Split "Title – description" on em-dash
               final dashIndex = rec.indexOf(' – ');
-              final boldPart = dashIndex != -1 ? rec.substring(0, dashIndex) : rec;
-              final normalPart = dashIndex != -1 ? rec.substring(dashIndex + 3) : '';
+              final boldPart = dashIndex != -1
+                  ? rec.substring(0, dashIndex)
+                  : rec;
+              final normalPart = dashIndex != -1
+                  ? rec.substring(dashIndex + 3)
+                  : '';
               return Padding(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: Row(
@@ -546,7 +540,8 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
             }
           }),
           // Strengths — hidden when conditionScore < 50 (matches Figma heart 30% screen)
-          if (organData.strengths.isNotEmpty && organData.conditionScore >= 50) ...[
+          if (organData.strengths.isNotEmpty &&
+              organData.conditionScore >= 50) ...[
             const SizedBox(height: 20),
             Text(
               'Strengths :',
@@ -574,7 +569,11 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
                   label: organData.strengths[index].replaceFirst('0.05 ', ''),
                   isStrength: true,
                   onTap: () {
-                    provider.selectBiomarkerByName('HCV Antibody', '0.05', '< 0.389');
+                    provider.selectBiomarkerByName(
+                      'HCV Antibody',
+                      '0.05',
+                      '< 0.389',
+                    );
                     Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -614,7 +613,11 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
                   label: organData.weaknesses[index].replaceFirst('0.05 ', ''),
                   isStrength: false,
                   onTap: () {
-                    provider.selectBiomarkerByName('HCV Antibody', '0.05', '< 0.389');
+                    provider.selectBiomarkerByName(
+                      'HCV Antibody',
+                      '0.05',
+                      '< 0.389',
+                    );
                     Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -653,7 +656,11 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
           return RiskAssessmentCard(
             item: item,
             onTap: () {
-              provider.selectBiomarkerByName(item.name, item.value, item.referenceRange);
+              provider.selectBiomarkerByName(
+                item.name,
+                item.value,
+                item.referenceRange,
+              );
               Navigator.push(
                 context,
                 MaterialPageRoute(
