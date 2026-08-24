@@ -15,6 +15,11 @@ import '../widgets/organ_metrics_sidebar.dart';
 import '../widgets/radial_speedometer_gauge.dart';
 import '../widgets/segmented_pill_switch.dart';
 import 'biomarker_detail_screen.dart';
+import 'my_page/blood_health_overview_screen.dart';
+import 'my_page/dopamine_hormone_screen.dart';
+import 'my_page/gene_to_health_screen.dart';
+import 'my_page/genotype_wellness_screen.dart';
+import 'my_page/slc6a4_heart_score_screen.dart';
 import 'organ_detail_screen.dart';
 
 class HealthOverviewScreen extends StatelessWidget {
@@ -145,13 +150,14 @@ class HealthOverviewScreen extends StatelessWidget {
                       ),
                     ),
 
-                    const SizedBox(height: 16),
-
                     // Glowing Horizon Arc (Red Horizon Curve)
-                    const GlowingHorizonArc(
-                      leftColor: Color(0xFFFF3B30),
-                      centerColor: Color(0xFFFF4848),
-                      rightColor: Color(0xFFFF3B30),
+                    Transform.translate(
+                      offset: const Offset(0, -16),
+                      child: const GlowingHorizonArc(
+                        leftColor: Color(0xFFFF3B30),
+                        centerColor: Color(0xFFFF4848),
+                        rightColor: Color(0xFFFF3B30),
+                      ),
                     ),
 
                     const SizedBox(height: 16),
@@ -162,6 +168,90 @@ class HealthOverviewScreen extends StatelessWidget {
                     const SizedBox(height: 48),
                   ],
                 ),
+              ),
+            ),
+          ),
+
+          // Outside Tap Barrier: Dismisses sidebar when touching anywhere outside
+          if (provider.isOrganDrawerOpen)
+            Positioned.fill(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: provider.closeOrganDrawer,
+                child: Container(color: Colors.black.withValues(alpha: 0.4)),
+              ),
+            ),
+
+          // Floating Organ Metrics Sidebar on the right (starting from Phenotype tab level)
+          AnimatedPositioned(
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeInOutCubic,
+            top: MediaQuery.of(context).padding.top + 55,
+            bottom: 24,
+            right: provider.isOrganDrawerOpen ? 0 : -225,
+            child: AnimatedOpacity(
+              duration: const Duration(milliseconds: 250),
+              opacity: provider.isOrganDrawerOpen ? 1.0 : 0.0,
+              child: OrganMetricsSidebar(
+                selectedOrgan: null,
+                isExpanded: true,
+                organDataMap: provider.organDataMap,
+                onOrganSelected: (organ) {
+                  provider.selectOrgan(organ);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => OrganDetailScreen(initialOrgan: organ),
+                    ),
+                  );
+                },
+                onHormoneOptionSelected: (option) {
+                  provider.closeOrganDrawer();
+                  switch (option) {
+                    case HormoneOption.slc6a4Heart:
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const Slc6a4HeartScoreScreen(),
+                        ),
+                      );
+                      break;
+                    case HormoneOption.dopamine:
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const DopamineHormoneScreen(),
+                        ),
+                      );
+                      break;
+                    case HormoneOption.geneToHealth:
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const GeneToHealthScreen(),
+                        ),
+                      );
+                      break;
+                    case HormoneOption.genotypeWellness:
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const GenotypeWellnessScreen(),
+                        ),
+                      );
+                      break;
+                  }
+                },
+                onToggleExpand: provider.toggleOrganDrawer,
+                onBloodMetricsTap: () {
+                  provider.closeOrganDrawer();
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const BloodHealthOverviewScreen(),
+                    ),
+                  );
+                },
               ),
             ),
           ),
@@ -176,12 +266,16 @@ class HealthOverviewScreen extends StatelessWidget {
       children: [
         IconButton(
           onPressed: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Health Data Hub - Main Dashboard'),
-                duration: Duration(seconds: 1),
-              ),
-            );
+            if (Navigator.canPop(context)) {
+              Navigator.pop(context);
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Health Data Hub - Main Dashboard'),
+                  duration: Duration(seconds: 1),
+                ),
+              );
+            }
           },
           icon: const Icon(Icons.arrow_back, color: Colors.white, size: 24),
         ),
@@ -230,6 +324,23 @@ class HealthOverviewScreen extends StatelessWidget {
       child: ClipRect(
         child: Stack(
           children: [
+            // Glowing blueRectangle Hologram Light Beam between pedestal and body model (behind pedestal)
+            Positioned(
+              bottom: 45,
+              left: 0,
+              right: 0,
+              child: Center(
+                child: Image.asset(
+                  AppAssets.blueRectangle,
+                  width: 240,
+                  height: 130,
+                  fit: BoxFit.contain,
+                  errorBuilder: (context, error, stackTrace) =>
+                      const SizedBox.shrink(),
+                ),
+              ),
+            ),
+
             // Holographic glowing pedestal (rotator.png center frame)
             const Positioned(
               bottom: 0,
@@ -382,56 +493,6 @@ class HealthOverviewScreen extends StatelessWidget {
                     },
                   ),
                 ],
-              ),
-            ),
-
-            // Floating Organ Metrics Sidebar on the right
-            AnimatedPositioned(
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeInOutCubic,
-              top: 0,
-              bottom: 0,
-              right: provider.isOrganDrawerOpen ? 0 : -220,
-              child: AnimatedOpacity(
-                duration: const Duration(milliseconds: 250),
-                opacity: provider.isOrganDrawerOpen ? 1.0 : 0.0,
-                child: OrganMetricsSidebar(
-                  selectedOrgan: provider.selectedOrgan,
-                  isExpanded: true,
-                  organDataMap: provider.organDataMap,
-                  onOrganSelected: (organ) {
-                    provider.selectOrgan(organ);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => OrganDetailScreen(initialOrgan: organ),
-                      ),
-                    );
-                  },
-                  onToggleExpand: provider.toggleOrganDrawer,
-                  onBloodMetricsTap: () {
-                    provider.selectOrgan(OrganType.heart);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const OrganDetailScreen(
-                          initialOrgan: OrganType.heart,
-                        ),
-                      ),
-                    );
-                  },
-                  onHormoneTap: () {
-                    provider.selectOrgan(OrganType.brain);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const OrganDetailScreen(
-                          initialOrgan: OrganType.brain,
-                        ),
-                      ),
-                    );
-                  },
-                ),
               ),
             ),
           ],

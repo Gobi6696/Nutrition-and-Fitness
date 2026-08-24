@@ -75,7 +75,7 @@ class PulsingHotspotDot extends StatefulWidget {
   const PulsingHotspotDot({
     super.key,
     this.color = AppColors.neonGreen,
-    this.size = 14,
+    this.size = 8,
     this.onTap,
   });
 

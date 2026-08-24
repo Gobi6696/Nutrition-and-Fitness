@@ -4,11 +4,28 @@ import 'package:healthdatahub/models/organ_data_model.dart';
 import 'package:healthdatahub/providers/health_data_provider.dart';
 
 void main() {
-  testWidgets('Health Data Hub app smoke test and screen rendering', (
+  testWidgets('Health Data Hub splash screen, landing page, and navigation test', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const HealthDataHubApp());
     await tester.pump();
+
+    // Verify Splash Screen elements initially
+    expect(find.text('HEALTH DATA HUB'), findsOneWidget);
+    expect(find.text('INTELLIGENT HEALTH & NUTRITION'), findsOneWidget);
+
+    // Fast-forward 3 seconds for splash screen timer and transition
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 700));
+
+    // Verify Personalized Nutrition Landing Screen
+    expect(find.text('Personalized Nutrition'), findsOneWidget);
+
+    // Tap "Personalized Nutrition" button to navigate to main dashboard
+    await tester.tap(find.text('Personalized Nutrition'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 700));
 
     // Verify main screen elements
     expect(find.text('Phenotype'), findsAtLeast(1));

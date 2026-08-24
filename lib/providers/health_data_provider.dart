@@ -48,6 +48,13 @@ class HealthDataProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void closeOrganDrawer() {
+    if (_isOrganDrawerOpen) {
+      _isOrganDrawerOpen = false;
+      notifyListeners();
+    }
+  }
+
   void selectActivityMetric(ActivityMetricType metric) {
     if (_selectedActivityMetric != metric) {
       _selectedActivityMetric = metric;

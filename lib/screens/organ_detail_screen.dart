@@ -13,6 +13,12 @@ import '../widgets/organ_metrics_sidebar.dart';
 import '../widgets/radial_speedometer_gauge.dart';
 import '../widgets/risk_assessment_card.dart';
 import 'biomarker_detail_screen.dart';
+import 'heart_condition_overview_screen.dart';
+import 'my_page/blood_health_overview_screen.dart';
+import 'my_page/dopamine_hormone_screen.dart';
+import 'my_page/gene_to_health_screen.dart';
+import 'my_page/genotype_wellness_screen.dart';
+import 'my_page/slc6a4_heart_score_screen.dart';
 
 class OrganDetailScreen extends StatefulWidget {
   final OrganType initialOrgan;
@@ -110,93 +116,215 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
               ),
             ),
 
-          // Main Scrollable Content
+          // Main Scrollable Content with Horizontal Swipe Gesture Navigation
           SafeArea(
-            child: SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox(height: 12),
-
-                    // Top Bar (Back, Phenotype Title, Cyborg Icon)
-                    _buildTopBar(context, provider),
-
-                    const SizedBox(height: 16),
-
-                    // Organ Overview Title
-                    Text(
-                      organData.overviewTitle,
-                      style: GoogleFonts.orbitron(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
-                        letterSpacing: 0.8,
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onHorizontalDragEnd: (details) {
+                if (organData.type == OrganType.heart &&
+                    organData.conditionScore < 50) {
+                  if (details.primaryVelocity != null &&
+                      details.primaryVelocity! < -200) {
+                    // Swiped Left -> Smooth Slide Transition to HeartConditionOverviewScreen
+                    Navigator.push(
+                      context,
+                      PageRouteBuilder(
+                        pageBuilder: (context, animation, secondaryAnimation) =>
+                            const HeartConditionOverviewScreen(),
+                        transitionsBuilder:
+                            (context, animation, secondaryAnimation, child) {
+                              const begin = Offset(1.0, 0.0);
+                              const end = Offset.zero;
+                              const curve = Curves.easeInOutCubic;
+                              var tween = Tween(
+                                begin: begin,
+                                end: end,
+                              ).chain(CurveTween(curve: curve));
+                              return SlideTransition(
+                                position: animation.drive(tween),
+                                child: child,
+                              );
+                            },
                       ),
-                    ),
+                    );
+                  }
+                }
+              },
+              child: SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 12),
 
-                    const SizedBox(height: 12),
+                      // Top Bar (Back, Phenotype Title, Cyborg Icon)
+                      _buildTopBar(context, provider),
 
-                    // 3D Organ Holographic Stage & Organ Sidebar
-                    _buildHolographicOrganStage(context, provider, organData),
+                      const SizedBox(height: 16),
 
-                    const SizedBox(height: 28),
-
-                    // Condition Score Header (e.g. Heart Condition)
-                    Center(
-                      child: Text(
-                        organData.displayScoreTitle,
-                        textAlign: TextAlign.center,
+                      // Organ Overview Title
+                      Text(
+                        organData.overviewTitle,
                         style: GoogleFonts.orbitron(
-                          fontSize: 17,
+                          fontSize: 18,
                           fontWeight: FontWeight.w700,
                           color: Colors.white,
                           letterSpacing: 0.8,
                         ),
                       ),
-                    ),
 
-                    const SizedBox(height: 20),
+                      const SizedBox(height: 12),
 
-                    // Radial Speedometer Gauge — 3-tier color: red <50, amber 50–75, green >75
-                    Center(
-                      child: RadialSpeedometerGauge(
-                        value: organData.conditionScore,
-                        size: 260,
-                        activeColor: organData.conditionScore < 50
-                            ? AppColors.alertRed
-                            : organData.conditionScore <= 75
-                            ? AppColors.warningYellow
-                            : AppColors.neonGreen,
+                      // 3D Organ Holographic Stage & Organ Sidebar
+                      _buildHolographicOrganStage(context, provider, organData),
+
+                      const SizedBox(height: 28),
+
+                      // Condition Score Header (e.g. Heart Condition)
+                      Center(
+                        child: Text(
+                          organData.displayScoreTitle,
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.orbitron(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.white,
+                            letterSpacing: 0.8,
+                          ),
+                        ),
                       ),
-                    ),
 
-                    const SizedBox(height: 16),
+                      const SizedBox(height: 20),
 
-                    // Futuristic Glowing Horizon Arc (matching Figma design)
-                    GlowingHorizonArc(
-                      leftColor: organData.conditionScore < 50
-                          ? const Color(0xFFFF4848)
-                          : const Color(0xFFFF8A00),
-                      centerColor: const Color(0xFFFFC700),
-                      rightColor: AppColors.neonGreen,
-                    ),
+                      // Radial Speedometer Gauge — 3-tier color: red <50, amber 50–75, green >75
+                      Center(
+                        child: RadialSpeedometerGauge(
+                          value: organData.conditionScore,
+                          size: 260,
+                          activeColor: organData.conditionScore < 50
+                              ? AppColors.alertRed
+                              : organData.conditionScore <= 75
+                              ? AppColors.warningYellow
+                              : AppColors.neonGreen,
+                        ),
+                      ),
 
-                    const SizedBox(height: 16),
+                      // Futuristic Glowing Horizon Arc (matching condition score theme)
+                      Transform.translate(
+                        offset: const Offset(0, -16),
+                        child: GlowingHorizonArc(
+                          leftColor: organData.conditionScore < 50
+                              ? const Color(0xFFFF2222)
+                              : organData.conditionScore <= 75
+                              ? const Color(0xFFFF8A00)
+                              : const Color(0xFF00E599),
+                          centerColor: organData.conditionScore < 50
+                              ? const Color(0xFFFF4848)
+                              : organData.conditionScore <= 75
+                              ? const Color(0xFFFFC700)
+                              : const Color(0xFF00FF7F),
+                          rightColor: organData.conditionScore < 50
+                              ? const Color(0xFFFF2222)
+                              : organData.conditionScore <= 75
+                              ? AppColors.warningYellow
+                              : AppColors.neonGreen,
+                        ),
+                      ),
 
-                    // Organ Health Recommendations Card (contains Strengths & Weaknesses)
-                    _buildRecommendationsCard(context, provider, organData),
+                      const SizedBox(height: 16),
 
-                    const SizedBox(height: 32),
+                      // Organ Health Recommendations Card (contains Strengths & Weaknesses)
+                      _buildRecommendationsCard(context, provider, organData),
 
-                    // Chronic Disease Risk Assessment Section
-                    _buildRiskAssessmentSection(context, provider, organData),
+                      const SizedBox(height: 32),
 
-                    const SizedBox(height: 48),
-                  ],
+                      // Chronic Disease Risk Assessment Section
+                      _buildRiskAssessmentSection(context, provider, organData),
+
+                      const SizedBox(height: 48),
+                    ],
+                  ),
                 ),
+              ),
+            ),
+          ),
+
+          // Outside Tap Barrier: Dismisses sidebar when touching anywhere outside
+          if (provider.isOrganDrawerOpen)
+            Positioned.fill(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: provider.closeOrganDrawer,
+                child: Container(color: Colors.black.withValues(alpha: 0.4)),
+              ),
+            ),
+
+          // Floating Organ Metrics Sidebar on the right (starting from Phenotype top bar level)
+          AnimatedPositioned(
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeInOutCubic,
+            top: MediaQuery.of(context).padding.top + 55,
+            bottom: 24,
+            right: provider.isOrganDrawerOpen ? 0 : -225,
+            child: AnimatedOpacity(
+              duration: const Duration(milliseconds: 250),
+              opacity: provider.isOrganDrawerOpen ? 1.0 : 0.0,
+              child: OrganMetricsSidebar(
+                selectedOrgan: provider.selectedOrgan,
+                isExpanded: true,
+                organDataMap: provider.organDataMap,
+                onOrganSelected: (organ) {
+                  provider.selectOrgan(organ);
+                },
+                onHormoneOptionSelected: (option) {
+                  provider.closeOrganDrawer();
+                  switch (option) {
+                    case HormoneOption.slc6a4Heart:
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const Slc6a4HeartScoreScreen(),
+                        ),
+                      );
+                      break;
+                    case HormoneOption.dopamine:
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const DopamineHormoneScreen(),
+                        ),
+                      );
+                      break;
+                    case HormoneOption.geneToHealth:
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const GeneToHealthScreen(),
+                        ),
+                      );
+                      break;
+                    case HormoneOption.genotypeWellness:
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const GenotypeWellnessScreen(),
+                        ),
+                      );
+                      break;
+                  }
+                },
+                onToggleExpand: provider.toggleOrganDrawer,
+                onBloodMetricsTap: () {
+                  provider.closeOrganDrawer();
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const BloodHealthOverviewScreen(),
+                    ),
+                  );
+                },
               ),
             ),
           ),
@@ -259,6 +387,23 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
       child: ClipRect(
         child: Stack(
           children: [
+            // Glowing redRectangle image in the gap between pedestal and organ (behind pedestal)
+            Positioned(
+              bottom: 45,
+              left: 0,
+              right: 0,
+              child: Center(
+                child: Image.asset(
+                  AppAssets.redRectangle,
+                  width: 240,
+                  height: 200,
+                  fit: BoxFit.contain,
+                  errorBuilder: (context, error, stackTrace) =>
+                      const SizedBox.shrink(),
+                ),
+              ),
+            ),
+
             // Holographic glowing pedestal at the base (rotator.png center frame)
             Positioned(
               bottom: 0,
@@ -304,18 +449,25 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: callout.isDotFirst
                       ? [
-                          PulsingHotspotDot(
-                            color: callout.dotColor,
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const BiomarkerDetailScreen(),
-                                ),
-                              );
-                            },
+                          Transform.translate(
+                            offset: Offset(
+                              callout.dotOffsetX,
+                              callout.dotOffsetY,
+                            ),
+                            child: PulsingHotspotDot(
+                              color: callout.dotColor,
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        const BiomarkerDetailScreen(),
+                                  ),
+                                );
+                              },
+                            ),
                           ),
-                          const SizedBox(width: 8),
+                          SizedBox(width: callout.dotSpacing),
                           CalloutTagWidget(
                             text: callout.text,
                             borderColor: callout.borderColor,
@@ -344,50 +496,29 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
                               );
                             },
                           ),
-                          const SizedBox(width: 8),
-                          PulsingHotspotDot(
-                            color: callout.dotColor,
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const BiomarkerDetailScreen(),
-                                ),
-                              );
-                            },
+                          SizedBox(width: callout.dotSpacing),
+                          Transform.translate(
+                            offset: Offset(
+                              callout.dotOffsetX,
+                              callout.dotOffsetY,
+                            ),
+                            child: PulsingHotspotDot(
+                              color: callout.dotColor,
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        const BiomarkerDetailScreen(),
+                                  ),
+                                );
+                              },
+                            ),
                           ),
                         ],
                 ),
               );
             }),
-
-            // Floating Organ Metrics Sidebar on the right
-            AnimatedPositioned(
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeInOutCubic,
-              top: 0,
-              bottom: 0,
-              right: provider.isOrganDrawerOpen ? 0 : -220,
-              child: AnimatedOpacity(
-                duration: const Duration(milliseconds: 250),
-                opacity: provider.isOrganDrawerOpen ? 1.0 : 0.0,
-                child: OrganMetricsSidebar(
-                  selectedOrgan: provider.selectedOrgan,
-                  isExpanded: true,
-                  organDataMap: provider.organDataMap,
-                  onOrganSelected: (organ) {
-                    provider.selectOrgan(organ);
-                  },
-                  onToggleExpand: provider.toggleOrganDrawer,
-                  onBloodMetricsTap: () {
-                    provider.selectOrgan(OrganType.heart);
-                  },
-                  onHormoneTap: () {
-                    provider.selectOrgan(OrganType.brain);
-                  },
-                ),
-              ),
-            ),
           ],
         ),
       ),
@@ -508,7 +639,7 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
                               text: boldPart,
                               style: GoogleFonts.inter(
                                 fontSize: 12.5,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w400,
                                 color: Colors.white,
                                 height: 1.45,
                               ),
@@ -519,7 +650,7 @@ class _OrganDetailScreenState extends State<OrganDetailScreen> {
                                 style: GoogleFonts.inter(
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w400,
-                                  color: AppColors.textSecondary,
+                                  color: Colors.white,
                                   height: 1.45,
                                 ),
                               ),

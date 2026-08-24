@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../core/theme/app_colors.dart';
+import '../core/constants/app_assets.dart';
 import '../models/activity_chart_model.dart';
 
 class ActivityCurveChart extends StatelessWidget {
@@ -87,7 +87,7 @@ class ActivityCurveChart extends StatelessWidget {
                           ),
                           // Top Right Transparent Legend Badge with Orb
                           Positioned(
-                            top: 2,
+                            top: 1,
                             right: 4,
                             child: _buildLegendBadge(),
                           ),
@@ -206,31 +206,18 @@ class ActivityCurveChart extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        // 3D Iridescent Orb Icon
+        // Glowing Blue Image Asset (AppAssets.blueGlow)
         Container(
-          width: 22,
-          height: 22,
-          margin: const EdgeInsets.only(top: 2, right: 6),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: const RadialGradient(
-              center: Alignment(-0.35, -0.35),
-              radius: 0.9,
-              colors: [
-                Color(0xFFE8EAFF),
-                Color(0xFF809BFF),
-                Color(0xFF5B36FE),
-                Color(0xFF14123E),
-              ],
-              stops: [0.0, 0.35, 0.7, 1.0],
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0xFF7052FF).withValues(alpha: 0.5),
-                blurRadius: 8,
-                spreadRadius: 1,
-              ),
-            ],
+          width: 26,
+          height: 26,
+          margin: const EdgeInsets.only(top: 2, right: 1),
+          child: Image.asset(
+            AppAssets.blueGlow,
+            width: 26,
+            height: 26,
+            fit: BoxFit.contain,
+            errorBuilder: (context, error, stackTrace) =>
+                const SizedBox.shrink(),
           ),
         ),
 

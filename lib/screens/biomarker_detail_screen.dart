@@ -25,23 +25,32 @@ class _BiomarkerDetailScreenState extends State<BiomarkerDetailScreen> {
       backgroundColor: AppColors.background,
       body: Stack(
         children: [
-          // Ambient Warm/Amber Glow Background
+          // Top Center Golden Radiant Glow (from top center down to meter top)
           Positioned(
-            top: -60,
+            top: -40,
             left: 0,
             right: 0,
-            height: 480,
-            child: Container(
-              decoration: const BoxDecoration(
-                gradient: RadialGradient(
-                  center: Alignment.topCenter,
-                  radius: 1.1,
-                  colors: [
-                    Color(0xFF4A3805),
-                    Color(0xFF1E1702),
-                    Color(0xFF070B0E),
-                  ],
-                  stops: [0.0, 0.5, 1.0],
+            height: 410,
+            child: IgnorePointer(
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: const Alignment(0.0, -0.75),
+                    radius: 0.95,
+                    colors: [
+                      const Color(
+                        0xFFF5B041,
+                      ).withValues(alpha: 0.70), // Radiant golden highlight
+                      const Color(
+                        0xFFD48B1C,
+                      ).withValues(alpha: 0.45), // Rich golden amber
+                      const Color(
+                        0xFF7A4A05,
+                      ).withValues(alpha: 0.20), // Soft warm amber
+                      Colors.transparent, // Fades cleanly at meter top
+                    ],
+                    stops: const [0.0, 0.35, 0.70, 1.0],
+                  ),
                 ),
               ),
             ),
@@ -84,36 +93,52 @@ class _BiomarkerDetailScreenState extends State<BiomarkerDetailScreen> {
 
                     const SizedBox(height: 24),
 
-                    // Large Digital Measurement & Status Subtitle
-                    Text(
-                      '${biomarker.value} ${biomarker.unit}',
-                      style: GoogleFonts.orbitron(
-                        fontSize: 28,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
-                        letterSpacing: 1.0,
-                      ),
+                    // Large Digital Measurement & Status Subtitle (White text with clean gap)
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.baseline,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        Text(
+                          '${biomarker.value}',
+                          style: GoogleFonts.orbitron(
+                            fontSize: 32,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white,
+                            letterSpacing: 0.8,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          biomarker.unit,
+                          style: GoogleFonts.inter(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 4),
                     Text(
                       biomarker.status,
                       style: GoogleFonts.inter(
                         fontSize: 14,
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.textMuted,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white.withValues(alpha: 0.75),
                       ),
                     ),
 
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 24),
 
-                    // Semi-Circular Multi-Zone Speedometer Gauge
+                    // Semi-Circular Multi-Zone Speedometer Gauge with Smooth Oscillation
                     Center(
                       child: SemiCircleRangeGauge(
                         value: biomarker.value,
                         minValue: 0,
                         maxValue: 100,
-                        size: 300,
+                        size: 330,
                         statusLabel: biomarker.activeRangeBadge,
+                        enableOscillation: true,
                       ),
                     ),
 
@@ -151,7 +176,9 @@ class _BiomarkerDetailScreenState extends State<BiomarkerDetailScreen> {
                     const SizedBox(height: 16),
 
                     // Impacted Parameters List (Accordions)
-                    ...List.generate(biomarker.impactedParameters.length, (index) {
+                    ...List.generate(biomarker.impactedParameters.length, (
+                      index,
+                    ) {
                       final param = biomarker.impactedParameters[index];
                       final isExpanded = _expandedState[index] ?? true;
 
@@ -262,8 +289,8 @@ class _BiomarkerDetailScreenState extends State<BiomarkerDetailScreen> {
                       tier.tierName,
                       style: GoogleFonts.inter(
                         fontSize: 10,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.textMuted,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white.withValues(alpha: 0.75),
                         letterSpacing: 0.5,
                       ),
                     ),
@@ -306,7 +333,9 @@ class _BiomarkerDetailScreenState extends State<BiomarkerDetailScreen> {
                     decoration: BoxDecoration(
                       color: const Color(0xFF1E2830),
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColors.warningYellow.withValues(alpha: 0.4)),
+                      border: Border.all(
+                        color: AppColors.warningYellow.withValues(alpha: 0.4),
+                      ),
                     ),
                     child: const Icon(
                       Icons.verified_outlined,

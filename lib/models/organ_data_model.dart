@@ -32,6 +32,9 @@ class OrganCallout {
   final double? left;
   final double? right;
   final bool isDotFirst;
+  final double dotSpacing;
+  final double dotOffsetX;
+  final double dotOffsetY;
   final Alignment targetAlignment;
   final Alignment badgeAlignment;
 
@@ -45,6 +48,9 @@ class OrganCallout {
     this.left,
     this.right,
     this.isDotFirst = false,
+    this.dotSpacing = 8.0,
+    this.dotOffsetX = 0.0,
+    this.dotOffsetY = 0.0,
     this.targetAlignment = Alignment.center,
     this.badgeAlignment = Alignment.center,
   });
@@ -91,10 +97,129 @@ class OrganDetailData {
 
   /// Returns title based on score threshold
   String get displayScoreTitle =>
-      (scoreTitleLow.isNotEmpty && conditionScore < 50) ? scoreTitleLow : scoreTitle;
+      (scoreTitleLow.isNotEmpty && conditionScore < 50)
+      ? scoreTitleLow
+      : scoreTitle;
 }
 
 class OrganDataProvider {
+  static OrganDetailData getHeartConditionOptimalData() {
+    return const OrganDetailData(
+      type: OrganType.heart,
+      name: 'Heart',
+      overviewTitle: 'Heart Conditions Overview',
+      image3D: AppAssets.heart3D,
+      iconPath: AppAssets.heartIcon,
+      conditionScore: 76,
+      scoreTitle: 'Heart Condition',
+      recommendationHeader: 'Heart Health Recommendation :',
+      recommendationIntro:
+          'Maintaining a healthy heart is essential for overall well-being and longevity.',
+      isNumberedList: false,
+      recommendations: [
+        'Eating a heart-friendly diet rich in fruits, vegetables, whole grains, and lean proteins to support cardiovascular health.',
+        'Reducing salt, sugar, and unhealthy fats to help manage blood pressure and cholesterol.',
+        'Staying active with regular cardiovascular exercise, such as walking, cycling, or swimming, and consulting a doctor if any concerns arise early.',
+        'Managing stress through relaxation techniques and maintaining regular check-ups to track heart function.',
+      ],
+      strengths: [
+        '0.05 HCV Antibody',
+        '0.05 HCV Antibody',
+        '0.05 HCV Antibody',
+        '0.05 HCV Antibody',
+        '0.05 HCV Antibody',
+        '0.05 HCV Antibody',
+      ],
+      weaknesses: [
+        '0.05 HCV Antibody',
+        '0.05 HCV Antibody',
+        '0.05 HCV Antibody',
+        '0.05 HCV Antibody',
+        '0.05 HCV Antibody',
+        '0.05 HCV Antibody',
+      ],
+      riskAssessment: [
+        RiskMetricItem(
+          name: 'Mentzer',
+          referenceRange: '12.3 - 15.5 secs',
+          value: '16.7',
+          riskLevel: RiskLevel.moderate,
+          statusColor: AppColors.warningOrange,
+        ),
+        RiskMetricItem(
+          name: 'HCV AntiBody',
+          referenceRange: '< 0.389',
+          value: '56.6',
+          riskLevel: RiskLevel.optimal,
+          statusColor: AppColors.neonGreen,
+        ),
+        RiskMetricItem(
+          name: 'Apolipoprotine A1',
+          referenceRange: '12.3 - 15.5 secs',
+          value: '14.9',
+          riskLevel: RiskLevel.high,
+          statusColor: AppColors.alertRed,
+        ),
+        RiskMetricItem(
+          name: 'Prothorombine Time',
+          referenceRange: '12.3 - 15.5 secs',
+          value: '6.2',
+          riskLevel: RiskLevel.moderate,
+          statusColor: AppColors.warningOrange,
+        ),
+        RiskMetricItem(
+          name: 'HCV AntiBody',
+          referenceRange: '< 0.389',
+          value: '26.0',
+          riskLevel: RiskLevel.optimal,
+          statusColor: AppColors.neonGreen,
+        ),
+        RiskMetricItem(
+          name: 'Immunoglobulin E2',
+          referenceRange: '< 152.9 KUI/L',
+          value: '69',
+          riskLevel: RiskLevel.high,
+          statusColor: AppColors.alertRed,
+        ),
+      ],
+      callouts: [
+        OrganCallout(
+          text: 'Better Cardiac\nCondition than Past.',
+          borderColor: AppColors.neonGreen,
+          dotColor: AppColors.neonGreen,
+          hasViewDetails: false,
+          top: 24,
+          left: 2,
+          isDotFirst: false,
+          dotSpacing: 2.0,
+          dotOffsetX: -8.0,
+          dotOffsetY: 25,
+        ),
+        OrganCallout(
+          text: 'Recovery phase\nwith mild\ndiscomfort noted',
+          borderColor: AppColors.neonGreen,
+          dotColor: AppColors.neonGreen,
+          hasViewDetails: true,
+          top: 28,
+          right: 0,
+          isDotFirst: true,
+          dotSpacing: 2.0,
+          dotOffsetX: 4.0,
+        ),
+        OrganCallout(
+          text: 'Notice a minor\nblockage in the lower\n4 th chamber.',
+          borderColor: AppColors.alertRed,
+          dotColor: AppColors.alertRed,
+          hasViewDetails: false,
+          top: 160,
+          left: 0,
+          isDotFirst: false,
+          dotOffsetX: -14.0,
+        ),
+      ],
+    );
+  }
+
   static Map<OrganType, OrganDetailData> getOrganData() {
     return {
       OrganType.heart: const OrganDetailData(
@@ -178,27 +303,33 @@ class OrganDataProvider {
             borderColor: AppColors.neonGreen,
             dotColor: AppColors.neonGreen,
             hasViewDetails: false,
-            top: 20,
-            left: 4,
+            top: 24,
+            left: 2,
             isDotFirst: false,
+            dotSpacing: 2.0,
+            dotOffsetX: -8.0,
+            dotOffsetY: 25,
           ),
           OrganCallout(
             text: 'Recovery phase\nwith mild\ndiscomfort noted',
             borderColor: AppColors.neonGreen,
             dotColor: AppColors.neonGreen,
             hasViewDetails: true,
-            top: 90,
-            right: 4,
+            top: 28,
+            right: 0,
             isDotFirst: true,
+            dotSpacing: 2.0,
+            dotOffsetX: 4.0,
           ),
           OrganCallout(
             text: 'Notice a minor\nblockage in the lower\n4 th chamber.',
             borderColor: AppColors.alertRed,
             dotColor: AppColors.alertRed,
             hasViewDetails: false,
-            top: 200,
-            left: 1,
+            top: 160,
+            left: 0,
             isDotFirst: false,
+            dotOffsetX: -14.0,
           ),
         ],
       ),
@@ -286,8 +417,8 @@ class OrganDataProvider {
             borderColor: AppColors.neonGreen,
             dotColor: AppColors.neonGreen,
             hasViewDetails: false,
-            top: 55,
-            left: 2,
+            top: 32,
+            left: 0,
             isDotFirst: false,
           ),
           OrganCallout(
@@ -295,8 +426,8 @@ class OrganDataProvider {
             borderColor: AppColors.neonGreen,
             dotColor: AppColors.neonGreen,
             hasViewDetails: true,
-            top: 105,
-            right: 2,
+            top: 112,
+            right: 0,
             isDotFirst: true,
           ),
           OrganCallout(
@@ -304,8 +435,8 @@ class OrganDataProvider {
             borderColor: AppColors.alertRed,
             dotColor: AppColors.alertRed,
             hasViewDetails: false,
-            top: 195,
-            left: 2,
+            top: 168,
+            left: 0,
             isDotFirst: false,
           ),
         ],
@@ -462,7 +593,17 @@ class OrganDataProvider {
             statusColor: AppColors.neonGreen,
           ),
         ],
-        callouts: [],
+        callouts: [
+          OrganCallout(
+            text: 'Optimal Gastric\nAcid Balance',
+            borderColor: AppColors.neonGreen,
+            dotColor: AppColors.neonGreen,
+            hasViewDetails: false,
+            top: 50,
+            left: 4,
+            isDotFirst: false,
+          ),
+        ],
       ),
       OrganType.intestine: const OrganDetailData(
         type: OrganType.intestine,
@@ -490,7 +631,17 @@ class OrganDataProvider {
             statusColor: AppColors.neonGreen,
           ),
         ],
-        callouts: [],
+        callouts: [
+          OrganCallout(
+            text: 'High Microbiome\nDiversity Index',
+            borderColor: AppColors.neonGreen,
+            dotColor: AppColors.neonGreen,
+            hasViewDetails: false,
+            top: 50,
+            left: 4,
+            isDotFirst: false,
+          ),
+        ],
       ),
     };
   }

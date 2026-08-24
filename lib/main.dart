@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'core/theme/app_colors.dart';
 import 'providers/health_data_provider.dart';
-import 'screens/health_overview_screen.dart';
+import 'screens/splash_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,7 +26,7 @@ class HealthDataHubApp extends StatelessWidget {
     return MultiProvider(
       providers: [ChangeNotifierProvider(create: (_) => HealthDataProvider())],
       child: MaterialApp(
-        title: 'Health Data Hub',
+        title: 'MedicalandFitness',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           useMaterial3: true,
@@ -38,7 +38,7 @@ class HealthDataHubApp extends StatelessWidget {
             surface: AppColors.cardSurface,
           ),
         ),
-        home: const HealthOverviewScreen(),
+        home: const SplashScreen(),
       ),
     );
   }

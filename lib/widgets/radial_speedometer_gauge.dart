@@ -88,7 +88,7 @@ class _RadialSpeedometerGaugeState extends State<RadialSpeedometerGauge>
                   glowColor: widget.glowColor ?? widget.activeColor,
                 ),
               ),
-              // Center Value Display
+              // Center Value Display (Normal bold style, reduced font size matching user image)
               Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -96,12 +96,12 @@ class _RadialSpeedometerGaugeState extends State<RadialSpeedometerGauge>
                     '${_animation.value.toInt()}${widget.unit}',
                     style:
                         widget.valueTextStyle ??
-                        GoogleFonts.roboto(
+                        GoogleFonts.inter(
                           fontSize:
-                              widget.valueFontSize ?? (widget.size * 0.16),
+                              widget.valueFontSize ?? (widget.size * 0.115),
                           fontWeight: FontWeight.w700,
                           color: Colors.white,
-                          letterSpacing: 0.5,
+                          letterSpacing: -0.5,
                         ),
                   ),
                 ],
@@ -133,138 +133,23 @@ class RadialGaugePainter extends CustomPainter {
     final radius = size.width / 2;
 
     // Angles:
-    // Full circle dial. 0 is at bottom-left (-225 deg / 135 deg) or bottom
-    // Looking at the Figma:
-    // 0 is at bottom (approx 90 deg / math.pi/2)
-    // 20 is at left (180 deg / math.pi)
-    // 40 is at top (270 deg / -math.pi/2)
-    // 60 is at right (0 deg / 360 deg)
-    // 80 is at bottom-right (approx 60-80 deg)
-    // Start angle is at 0 (bottom: math.pi * 0.6) running clockwise to 80 (bottom right: math.pi * 0.4)
     const double startAngle = math.pi * 0.65; // ~117 degrees
     const double sweepTotalAngle = math.pi * 1.7; // ~306 degrees
 
-    // 1. Outer Glow Rim & Ambient Flare
+    // 1. Outer Circle Rim Radius
+    final outerRimRadius = radius - 8;
+
+    // Outer Background Glow
     final outerGlowPaint = Paint()
       ..style = PaintingStyle.fill
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 28)
       ..color = activeColor.withValues(alpha: 0.15);
-    canvas.drawCircle(center, radius - 15, outerGlowPaint);
+    canvas.drawCircle(center, outerRimRadius - 6, outerGlowPaint);
 
-    final outerRimPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3.5
-      ..color = activeColor.withValues(alpha: 0.85);
+    // 2. Inner Circle Radius (Creates a clean 28-30px GAP between Outer and Inner circles)
+    final innerCircleRadius = outerRimRadius - 28;
 
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius - 6),
-      startAngle,
-      sweepTotalAngle,
-      false,
-      outerRimPaint,
-    );
-
-    // Subtle Outer Glow Halo
-    final outerHaloPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 12.0
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10)
-      ..color = glowColor.withValues(alpha: 0.35);
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius - 6),
-      startAngle,
-      sweepTotalAngle,
-      false,
-      outerHaloPaint,
-    );
-
-    // 2. Dial Ticks around the circle
-    final tickPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.6
-      ..color = activeColor.withValues(alpha: 0.75);
-
-    final numTicks = 36;
-    for (int i = 0; i <= numTicks; i++) {
-      final t = i / numTicks;
-      final angle = startAngle + (t * sweepTotalAngle);
-      final rOuter = radius - 12;
-      final rInner = (i % 6 == 0) ? radius - 24 : radius - 18;
-
-      final p1 = Offset(
-        center.dx + rOuter * math.cos(angle),
-        center.dy + rOuter * math.sin(angle),
-      );
-      final p2 = Offset(
-        center.dx + rInner * math.cos(angle),
-        center.dy + rInner * math.sin(angle),
-      );
-
-      final pTick = tickPaint..strokeWidth = (i % 6 == 0) ? 2.2 : 1.2;
-      canvas.drawLine(p1, p2, pTick);
-    }
-
-    // 3. Number Labels (0, 20, 40, 60, 80)
-    final labelValues = [
-      {'val': '0', 't': 0.0},
-      {'val': '20', 't': 0.25},
-      {'val': '40', 't': 0.50},
-      {'val': '60', 't': 0.75},
-      {'val': '80', 't': 1.0},
-    ];
-
-    final textPainter = TextPainter(textDirection: TextDirection.ltr);
-
-    for (final item in labelValues) {
-      final t = item['t'] as double;
-      final text = item['val'] as String;
-      final angle = startAngle + (t * sweepTotalAngle);
-      final rLabel = radius - 36;
-      final pos = Offset(
-        center.dx + rLabel * math.cos(angle),
-        center.dy + rLabel * math.sin(angle),
-      );
-
-      final isPeak = text == '40';
-      textPainter.text = TextSpan(
-        text: text,
-        style: GoogleFonts.orbitron(
-          fontSize: size.width * 0.046,
-          fontWeight: FontWeight.w700,
-          color: isPeak ? AppColors.neonCyan : Colors.white,
-          letterSpacing: 0.5,
-        ),
-      );
-      textPainter.layout();
-      textPainter.paint(
-        canvas,
-        Offset(pos.dx - textPainter.width / 2, pos.dy - textPainter.height / 2),
-      );
-    }
-
-    // 4. Top Indicator Triangle at 40 (t = 0.5)
-    final topAngle = startAngle + (0.50 * sweepTotalAngle);
-    final topRadius = radius - 8;
-    final triangleCenter = Offset(
-      center.dx + topRadius * math.cos(topAngle),
-      center.dy + topRadius * math.sin(topAngle),
-    );
-
-    final trianglePath = Path()
-      ..moveTo(triangleCenter.dx - 7, triangleCenter.dy - 8)
-      ..lineTo(triangleCenter.dx + 7, triangleCenter.dy - 8)
-      ..lineTo(triangleCenter.dx, triangleCenter.dy + 4)
-      ..close();
-
-    final trianglePaint = Paint()
-      ..style = PaintingStyle.fill
-      ..color = AppColors.neonCyan;
-    canvas.drawPath(trianglePath, trianglePaint);
-
-    // 5. Inner Dial Background Circle with Deep Multi-Tone Metallic Glow
-    final innerCircleRadius = radius - 50;
-
-    // Choose dynamic gradient based on active color
+    // Inner Metallic Gradient Background
     final List<Color> dialColors = activeColor == AppColors.alertRed
         ? [
             const Color(0xFF161A1E),
@@ -272,12 +157,20 @@ class RadialGaugePainter extends CustomPainter {
             const Color(0xFF881924).withValues(alpha: 0.85),
             const Color(0xFF1E070A),
           ]
-        : activeColor == AppColors.warningYellow
+        : (activeColor == AppColors.warningYellow ||
+              activeColor == const Color(0xFFFFC700))
         ? [
             const Color(0xFF161A1E),
             const Color(0xFF382C0E),
             const Color(0xFF886A19).withValues(alpha: 0.85),
             const Color(0xFF1E1807),
+          ]
+        : activeColor == AppColors.neonGreen
+        ? [
+            const Color(0xFF101B15),
+            const Color(0xFF0D291E),
+            const Color(0xFF0A4732).withValues(alpha: 0.85),
+            const Color(0xFF05160E),
           ]
         : [
             const Color(0xFF12181C),
@@ -296,30 +189,104 @@ class RadialGaugePainter extends CustomPainter {
           );
     canvas.drawCircle(center, innerCircleRadius, innerBgPaint);
 
-    // Inner rim stroke with glow
+    // Inner Circle Stroke (Inner Ring Border)
     final innerRimPaint = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.2
+      ..strokeWidth = 2.0
       ..color = activeColor.withValues(alpha: 0.65);
     canvas.drawCircle(center, innerCircleRadius, innerRimPaint);
 
-    // 6. Segmented Progress Arc (Orange -> Red Gradient)
-    final progressFraction = (currentValue / 100.0).clamp(0.0, 1.0);
+    // 3. Outer Circle Arc Stroke & Glow Halo (Outer Ring Border)
+    final outerRimPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3.0
+      ..color = activeColor.withValues(alpha: 0.85);
+
+    canvas.drawArc(
+      Rect.fromCircle(center: center, radius: outerRimRadius),
+      startAngle,
+      sweepTotalAngle,
+      false,
+      outerRimPaint,
+    );
+
+    final outerHaloPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 10.0
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10)
+      ..color = glowColor.withValues(alpha: 0.35);
+    canvas.drawArc(
+      Rect.fromCircle(center: center, radius: outerRimRadius),
+      startAngle,
+      sweepTotalAngle,
+      false,
+      outerHaloPaint,
+    );
+
+    // 4. Dial Ticks inside the gap between outer and inner circle
+    final tickPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4
+      ..color = activeColor.withValues(alpha: 0.55);
+
+    final numTicks = 36;
+    for (int i = 0; i <= numTicks; i++) {
+      // Don't draw ticks right under the numbers (every 9 ticks)
+      if (i % 9 == 0) continue;
+
+      final t = i / numTicks;
+      final angle = startAngle + (t * sweepTotalAngle);
+      final rOuter = outerRimRadius - 2;
+      final rInner = outerRimRadius - 8;
+
+      final p1 = Offset(
+        center.dx + rOuter * math.cos(angle),
+        center.dy + rOuter * math.sin(angle),
+      );
+      final p2 = Offset(
+        center.dx + rInner * math.cos(angle),
+        center.dy + rInner * math.sin(angle),
+      );
+
+      canvas.drawLine(p1, p2, tickPaint);
+    }
+
+    // 5. Top Indicator Triangle at 50%
+    final topAngle = startAngle + (0.50 * sweepTotalAngle);
+    final topRadius = outerRimRadius - 2;
+    final triangleCenter = Offset(
+      center.dx + topRadius * math.cos(topAngle),
+      center.dy + topRadius * math.sin(topAngle),
+    );
+
+    final trianglePath = Path()
+      ..moveTo(triangleCenter.dx - 5, triangleCenter.dy - 5)
+      ..lineTo(triangleCenter.dx + 5, triangleCenter.dy - 5)
+      ..lineTo(triangleCenter.dx, triangleCenter.dy + 3)
+      ..close();
+
+    final trianglePaint = Paint()
+      ..style = PaintingStyle.fill
+      ..color = activeColor;
+    canvas.drawPath(trianglePath, trianglePaint);
+
+    // 6. Segmented Progress Arc (Inside Inner Circle)
+    final progressFraction = (currentValue / maxValue).clamp(0.0, 1.0);
     final currentSweep = sweepTotalAngle * progressFraction;
 
-    final progressBars = 32;
+    final progressBars = 36;
     final activeBars = (progressBars * progressFraction).ceil();
 
     final barPaint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
-      ..strokeWidth = 4.5;
+      ..strokeWidth = 4.2;
 
     for (int i = 0; i < activeBars; i++) {
       final t = i / progressBars;
       final angle = startAngle + (t * sweepTotalAngle);
-      final r1 = innerCircleRadius - 6;
-      final r2 = innerCircleRadius - 22;
+      final r1 = innerCircleRadius - 4;
+      final r2 = innerCircleRadius - 16;
 
       final p1 = Offset(
         center.dx + r1 * math.cos(angle),
@@ -330,28 +297,49 @@ class RadialGaugePainter extends CustomPainter {
         center.dy + r2 * math.sin(angle),
       );
 
-      // Color gradient from orange to red
-      final barColor = Color.lerp(
-        const Color(0xFFFF9500),
-        const Color(0xFFFF3B30),
-        t,
-      )!;
+      // Color gradient based on theme
+      final Color barColor;
+      if (activeColor == AppColors.neonGreen) {
+        barColor = Color.lerp(
+          const Color(0xFF00E599),
+          const Color(0xFF4ADE80),
+          t,
+        )!;
+      } else if (activeColor == AppColors.neonCyan) {
+        barColor = Color.lerp(
+          const Color(0xFF00C8FF),
+          const Color(0xFF2DD4BF),
+          t,
+        )!;
+      } else if (activeColor == const Color(0xFFFFC700) ||
+          activeColor == AppColors.warningYellow) {
+        barColor = Color.lerp(
+          const Color(0xFFFFD700),
+          const Color(0xFFFF9500),
+          t,
+        )!;
+      } else {
+        barColor = Color.lerp(
+          const Color(0xFFFF9500),
+          const Color(0xFFFF3B30),
+          t,
+        )!;
+      }
       barPaint.color = barColor;
       canvas.drawLine(p1, p2, barPaint);
     }
 
-    // 7. Gauge Needle Pointer (Starts outside the center value for a clean Figma look)
+    // 7. Gauge Needle Pointer
     final needleAngle = startAngle + currentSweep;
     final needleStart = Offset(
-      center.dx + (innerCircleRadius * 0.48) * math.cos(needleAngle),
-      center.dy + (innerCircleRadius * 0.48) * math.sin(needleAngle),
+      center.dx + (innerCircleRadius * 0.46) * math.cos(needleAngle),
+      center.dy + (innerCircleRadius * 0.46) * math.sin(needleAngle),
     );
     final needleTip = Offset(
-      center.dx + (innerCircleRadius - 8) * math.cos(needleAngle),
-      center.dy + (innerCircleRadius - 8) * math.sin(needleAngle),
+      center.dx + (innerCircleRadius - 6) * math.cos(needleAngle),
+      center.dy + (innerCircleRadius - 6) * math.sin(needleAngle),
     );
 
-    // Needle stroke with glow
     final needlePaint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3.5
@@ -362,10 +350,73 @@ class RadialGaugePainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 7.0
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4)
-      ..color = AppColors.neonCyan.withValues(alpha: 0.7);
+      ..color = activeColor.withValues(alpha: 0.75);
 
     canvas.drawLine(needleStart, needleTip, needleGlowPaint);
     canvas.drawLine(needleStart, needleTip, needlePaint);
+
+    // 8. Meter Values (0, 20, 40, 60, 80) PLACED EXACTLY IN THE GAP BETWEEN OUTER & INNER CIRCLE
+    final List<Map<String, dynamic>> labelValues = maxValue >= 100
+        ? [
+            {'val': '0%', 't': 0.0},
+            {'val': '20%', 't': 0.20},
+            {'val': '40%', 't': 0.40},
+            {'val': '60%', 't': 0.60},
+            {'val': '80%', 't': 0.80},
+            {'val': '100%', 't': 1.0},
+          ]
+        : [
+            {'val': '0', 't': 0.0},
+            {'val': '20', 't': 0.25},
+            {'val': '40', 't': 0.50},
+            {'val': '60', 't': 0.75},
+            {'val': '80', 't': 1.0},
+          ];
+
+    // Radius exactly at the midpoint of the gap between outerRimRadius and innerCircleRadius
+    final rLabel = (outerRimRadius + innerCircleRadius) / 2;
+
+    final textPainter = TextPainter(textDirection: TextDirection.ltr);
+
+    for (final item in labelValues) {
+      final t = item['t'] as double;
+      final text = item['val'] as String;
+      final angle = startAngle + (t * sweepTotalAngle);
+
+      final pos = Offset(
+        center.dx + rLabel * math.cos(angle),
+        center.dy + rLabel * math.sin(angle),
+      );
+
+      final isCurrentTier =
+          (progressFraction >= (t - 0.125)) &&
+          (progressFraction <= (t + 0.125));
+
+      textPainter.text = TextSpan(
+        text: text,
+        style: GoogleFonts.orbitron(
+          fontSize: size.width * 0.038,
+          fontWeight: FontWeight.w800,
+          color: isCurrentTier
+              ? Colors.white
+              : Colors.white.withValues(alpha: 0.95),
+          shadows: [
+            Shadow(
+              color: Colors.black.withValues(alpha: 0.95),
+              blurRadius: 4,
+              offset: const Offset(0, 1),
+            ),
+            Shadow(color: activeColor.withValues(alpha: 0.75), blurRadius: 6),
+          ],
+          letterSpacing: 0.2,
+        ),
+      );
+      textPainter.layout();
+      textPainter.paint(
+        canvas,
+        Offset(pos.dx - textPainter.width / 2, pos.dy - textPainter.height / 2),
+      );
+    }
   }
 
   @override
